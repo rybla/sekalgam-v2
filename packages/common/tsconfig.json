@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["es2024"],
+    "module": "esnext",
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"],
+    },
+  },
+  "extends": "../../tsconfig.json",
+  "include": ["src"]
+}

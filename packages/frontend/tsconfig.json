@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["es2024", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"],
+    },
+  },
+  "extends": "../../tsconfig.json",
+  "include": ["src"],
+}

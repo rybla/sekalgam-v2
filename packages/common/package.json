@@ -1,0 +1,14 @@
+{
+  "name": "common",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.52"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
