@@ -1,4 +1,6 @@
 {
+  "composite": true,
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "types": ["node"],
     "target": "esnext",
@@ -9,6 +11,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "extends": "../../tsconfig.json",
   "include": ["src", "exe"]
 }

@@ -1,4 +1,6 @@
 {
+  "composite": true,
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "target": "esnext",
     "lib": ["es2024"],
@@ -8,6 +10,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "extends": "../../tsconfig.json",
   "include": ["src"]
 }

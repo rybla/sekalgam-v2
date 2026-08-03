@@ -11,7 +11,7 @@ const args = run(
     help: "both",
     version: packageConfig.version,
     author: [{ type: "text", text: packageConfig.name }],
-  },
+  }
 );
 
 console.log(greet(args.name));

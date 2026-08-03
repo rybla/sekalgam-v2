@@ -12,10 +12,10 @@ export const interpret = (
     Var: (t) => {
       const v = s.find((item) => item.name === t.ref)?.val;
       if (v === undefined) {
-        if (mode === "norm") {
-          return t;
+        if (mode !== "norm") {
+          throw new Error(`Unknown variable reference: ${printTerm(t)}`);
         }
-        throw new Error(`Unknown variable reference: ${printTerm(t)}`);
+        return t;
       }
       return v;
     },
@@ -34,13 +34,12 @@ export const interpret = (
         eval: () => {
           if (t.fun.type !== "Lam") {
             throw new Error(`Malformed application: ${printTerm(t)}`);
-          } else {
-            return interpret(
-              [{ name: t.fun.param, val: t.arg }, ...s],
-              t.fun.body,
-              mode
-            );
           }
+          return interpret(
+            [{ name: t.fun.param, val: t.arg }, ...s],
+            t.fun.body,
+            mode
+          );
         },
         norm: () =>
           ({
