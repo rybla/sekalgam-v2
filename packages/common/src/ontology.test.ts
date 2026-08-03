@@ -41,10 +41,14 @@ describe("printing", () => {
   });
 
   test("applied lambda", () => {
-    expect(printTerm(mk.app(mk.lam("x", mk.var("x")), mk.var("y")))).toBe("(x => x) y");
+    expect(printTerm(mk.app(mk.lam("x", mk.var("x")), mk.var("y")))).toBe(
+      "(x => x) y"
+    );
   });
 
   test("argument lambda", () => {
-    expect(printTerm(mk.app(mk.var("f"), mk.lam("x", mk.var("x"))))).toBe("f (x => x)");
+    expect(printTerm(mk.app(mk.var("f"), mk.lam("x", mk.var("x"))))).toBe(
+      "f (x => x)"
+    );
   });
 });

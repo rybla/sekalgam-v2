@@ -28,3 +28,13 @@ export class ParsingError extends Error {
     );
   }
 }
+
+/**
+ * Parses a term from input string.
+ * @param inputName The name of the input source.
+ * @param input The input source content.
+ * @returns The parsed term.
+ */
+export function parseTerm(inputName: string, input: string): Term {
+  return new Parser(inputName, input).parseTerm();
+}

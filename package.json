@@ -11,6 +11,7 @@
   "scripts": {
     "format": "pnpm --recursive format",
     "lint": "pnpm --recursive lint",
+    "typecheck": "pnpm --recursive typecheck",
     "test": "pnpm --recursive test",
     "build": "pnpm --recursive build",
     "validate": "pnpm --recursive validate",

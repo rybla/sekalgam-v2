@@ -59,10 +59,10 @@ export const mk = {
 } as const;
 
 /**
- * Pretty-print a term as a string
- * @param t term
- * @param position position of this term as a sub-term
- * @returns pretty-printed term
+ * Pretty-print a term as a string.
+ * @param t The input term.
+ * @param position The position of this term as a sub-term.
+ * @returns The pretty-printed term.
  */
 export const printTerm = (t: Term, position?: SubTermPosition): string =>
   switchDiscriminatedUnion(t, "type", {
@@ -90,9 +90,9 @@ export const parenthesizeIf = (condition: boolean, s: string) =>
 
 /**
  * Unroll nested lambdas.
- * @param params accumulated parameters
- * @param body nested body
- * @returns fully unrolled nested lambdas, with a parameter for each nested lambda and the body of the most deeply nested lambda
+ * @param params The accumulated parameters.
+ * @param body The nested body.
+ * @returns The fully unrolled nested lambdas, with a parameter for each nested lambda and the body of the most deeply nested lambda.
  */
 export const unrollLams = (
   params: string[],
@@ -106,9 +106,9 @@ export const unrollLams = (
 
 /**
  * Unroll nested applications.
- * @param fun nested applicant function
- * @param args accumulated arguments
- * @returns fully unrolled nested applications, with an argument for each nested application and the applicant function of the most deeply nested application
+ * @param fun The nested applicant function.
+ * @param args The accumulated arguments.
+ * @returns The fully unrolled nested applications, with an argument for each nested application and the applicant function of the most deeply nested application.
  */
 export const unrollApps = (
   fun: Term,
