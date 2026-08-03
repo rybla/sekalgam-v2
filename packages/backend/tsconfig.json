@@ -8,11 +8,10 @@
     "module": "esnext",
     "noEmit": false,
     "outDir": "dist",
-    "rootDir": "src",
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "exe"],
   "references": [{ "path": "../common" }]
 }

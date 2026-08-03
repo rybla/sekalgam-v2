@@ -7,7 +7,6 @@
     "module": "esnext",
     "noEmit": false,
     "outDir": "dist",
-    "rootDir": "src",
     "paths": {
       "@/*": ["./src/*"]
     }
