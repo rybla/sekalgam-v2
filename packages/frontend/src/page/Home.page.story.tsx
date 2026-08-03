@@ -1,10 +1,17 @@
 import Home from "@/page/Home.page";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router-dom";
 
 const meta: Meta<typeof Home> = {
   title: "Page/Home",
   component: Home,
-  decorators: [(Story) => <Story />],
+  decorators: [
+    (Story) => (
+      <MemoryRouter initialEntries={["/Home"]}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   args: {},
 };
 
