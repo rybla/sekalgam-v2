@@ -9,7 +9,7 @@
     "test": "vitest run",
     "build": "tsc",
     "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit --config drizzle.config.js generate",
     "db:migrate": "tsx --env-file=.env exe/db-migrate.ts",
     "env:initialize": "tsx exe/env-initialize.ts",
     "start": "tsx --env-file=.env src/index.ts"

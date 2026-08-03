@@ -1,3 +1,4 @@
+import { migrationsFolder } from "@/constants";
 import * as schema from "@/db/schema";
 import { env } from "@/env";
 import Database from "better-sqlite3";
@@ -12,7 +13,7 @@ export const db = drizzle({ client: new Database(env.DATABASE_URL), schema });
 export function migrate() {
   console.log("Running migrations...");
 
-  migrator.migrate(db, { migrationsFolder: "./drizzle" });
+  migrator.migrate(db, { migrationsFolder });
 
   console.log("Migrations applied successfully!");
 }
