@@ -12,6 +12,9 @@ export const interpret = (
     Var: (t) => {
       const v = s.find((item) => item.name === t.ref)?.val;
       if (v === undefined) {
+        if (mode === "norm") {
+          return t;
+        }
         throw new Error(`Unknown variable reference: ${printTerm(t)}`);
       }
       return v;
