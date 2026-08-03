@@ -34,6 +34,19 @@ export const Term = Type.Recursive((Term) =>
 export const printTerm = (t: Term): string =>
   switchDiscriminatedUnion(t, "type", {
     Var: (t) => t.ref,
-    Lam: (t) => `(${t.param} => ${printTerm(t.body)})`,
-    App: (t) => `(${printTerm(t.fun)} ${printTerm(t.arg)})`,
+    Lam: (t) => `${t.param} => ${printTerm(t.body)}`,
+    App: (t) => {
+      const { fun, args } = unrollApps(t.fun, [t.arg]);
+      return `${fun.type === "Lam" ? `(${printTerm(fun)})` : printTerm(fun)} ${args.map((arg) => printTerm(arg)).join(" ")}`;
+    },
+  });
+
+export const unrollApps = (
+  fun: Term,
+  args: Term[]
+): { fun: Term; args: Term[] } =>
+  switchDiscriminatedUnion(fun, "type", {
+    Var: () => ({ fun, args }),
+    Lam: () => ({ fun, args }),
+    App: (t) => unrollApps(t.fun, [t.arg, ...args]),
   });
