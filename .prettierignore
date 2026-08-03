@@ -1,2 +1,4 @@
 asset
 **/tsconfig.json
+**/package.json
+**/packageInfo.json

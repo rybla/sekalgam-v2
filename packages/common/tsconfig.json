@@ -5,8 +5,8 @@
     "module": "esnext",
     "noEmit": true,
     "paths": {
-      "@/*": ["./src/*"],
-    },
+      "@/*": ["./src/*"]
+    }
   },
   "extends": "../../tsconfig.json",
   "include": ["src"]

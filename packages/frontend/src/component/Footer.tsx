@@ -1,6 +1,6 @@
 import classes from "@/component/Footer.module.css";
 import ThemeToggle from "@/component/ThemeToggle";
-import packageInfo from "@/packageInfo.json";
+import packageInfo from "@/packageInfo.json" with { type: "json" };
 import { Anchor, Group, Stack, Text } from "@mantine/core";
 import { ArrowUpIcon, GithubLogoIcon, XLogoIcon } from "@phosphor-icons/react";
 

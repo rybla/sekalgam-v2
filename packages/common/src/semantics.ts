@@ -6,7 +6,7 @@ export type Env = { name: Var; val: Term }[];
 export const interpret = (
   s: Env,
   t: Term,
-  mode: "eval" | "norm" = "eval",
+  mode: "eval" | "norm" = "eval"
 ): Term =>
   switchDiscriminatedUnion(t, "type", {
     Var: (t) => {
@@ -23,7 +23,7 @@ export const interpret = (
         body: interpret(
           [{ name: t.param, val: { type: "Var", ref: t.param } }, ...s],
           t.body,
-          "norm",
+          "norm"
         ),
       }) as const,
     App: (t) =>
@@ -35,7 +35,7 @@ export const interpret = (
             return interpret(
               [{ name: t.fun.param, val: t.arg }, ...s],
               t.fun.body,
-              mode,
+              mode
             );
           }
         },

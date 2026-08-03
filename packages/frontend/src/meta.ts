@@ -21,8 +21,8 @@ export const pages = Object.entries(
   }
 );
 
-export type PageName = (typeof pageNames)[number]
-export const pageNames = Array.from(Object.keys(pages))
+export type PageName = (typeof pageNames)[number];
+export const pageNames = Array.from(Object.keys(pages));
 
 /**
  * Resolves a route URL path to its corresponding page filepath.

@@ -19,12 +19,12 @@
     "noImplicitOverride": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noPropertyAccessFromIndexSignature": true,
+    "noPropertyAccessFromIndexSignature": true
   },
   "references": [
     { "path": "./packages/common" },
     { "path": "./packages/frontend" },
     { "path": "./packages/backend" },
-    { "path": "./packages/executable" },
-  ],
+    { "path": "./packages/executable" }
+  ]
 }

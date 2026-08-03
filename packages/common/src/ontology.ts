@@ -28,12 +28,12 @@ export const AppTerm = <Term extends TSchema>(Term: Term) =>
 
 export type Term = Static<typeof Term>;
 export const Term = Type.Recursive((Term) =>
-  Type.Union([VarTerm, LamTerm(Term), AppTerm(Term)]),
+  Type.Union([VarTerm, LamTerm(Term), AppTerm(Term)])
 );
 
 export const printTerm = (t: Term): string =>
   switchDiscriminatedUnion(t, "type", {
     Var: (t) => t.ref,
-    Lam: (t) => `(${t.param} => ${t.body})`,
-    App: (t) => `(${t.fun} ${t.arg})`,
+    Lam: (t) => `(${t.param} => ${printTerm(t.body)})`,
+    App: (t) => `(${printTerm(t.fun)} ${printTerm(t.arg)})`,
   });
