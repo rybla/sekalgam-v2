@@ -1,5 +1,5 @@
-import { id } from "."
+import { id } from ".";
 
 test("id simple", () => {
-  expect(id("x")).toBe("x")
-})
+  expect(id("x")).toBe("x");
+});

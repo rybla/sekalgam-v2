@@ -20,10 +20,5 @@
       "version": "^11.12.0",
       "onFail": "download"
     }
-  },
-  "devDependencies": {
-    "eslint": "^10.8.0",
-    "prettier": "^3.9.6",
-    "vitest": "^4.1.10"
   }
 }
