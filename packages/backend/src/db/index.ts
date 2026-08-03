@@ -5,7 +5,8 @@ import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import * as migrator from "drizzle-orm/better-sqlite3/migrator";
 
-export const db = drizzle({ client: new Database(env.DATABASE_URL), schema });
+const db = drizzle({ client: new Database(env.DATABASE_URL), schema });
+export default db;
 
 /**
  * Run database migrations.

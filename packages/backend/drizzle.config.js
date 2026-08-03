@@ -1,5 +1,5 @@
 import { defineConfig } from "drizzle-kit";
-import { migrationsFolder } from "./src/constants"
+import { migrationsFolder } from "./src/constants";
 
 export default defineConfig({
   out: migrationsFolder,
