@@ -9,7 +9,7 @@
     "lint": "eslint --fix .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "dependencies": {
