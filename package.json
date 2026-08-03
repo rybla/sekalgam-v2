@@ -8,6 +8,9 @@
   "type": "module",
   "license": "ISC",
   "scripts": {
+    "format": "pnpm --recursive format",
+    "lint": "pnpm --recursive lint",
+    "test": "pnpm --recursive test",
     "validate": "pnpm --recursive validate",
     "dev": "pnpm --filter frontend dev"
   },
