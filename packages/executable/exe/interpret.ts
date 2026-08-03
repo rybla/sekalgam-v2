@@ -40,7 +40,6 @@ try {
       parseTerm(args.file, fs.readFileSync(args.file, { encoding: "utf-8" })),
     term: (args) => parseTerm("stdin", args.term),
   });
-
   const v = interpret([], t, "eval");
   console.log(printTerm(v));
 } catch (err) {
