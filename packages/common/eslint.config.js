@@ -4,10 +4,8 @@ import eslint_jsdoc from "eslint-plugin-jsdoc";
 import eslint_simpleImportSort from "eslint-plugin-simple-import-sort";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
-import path from "path";
 import ts from "typescript";
 import eslint_typescript from "typescript-eslint";
-import tsconfig from "./tsconfig.json" with { type: "json" };
 
 // --------------------------------
 // custom plugins

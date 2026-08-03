@@ -9,7 +9,6 @@
     "jsx": "react-jsx",
     "noEmit": false,
     "outDir": "dist",
-    "resolveJsonModule": true,
     "paths": {
       "@/*": ["./src/*"]
     }
