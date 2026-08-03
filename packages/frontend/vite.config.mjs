@@ -6,11 +6,11 @@ import fs from "fs";
 import { fileURLToPath } from "node:url";
 import path from "path";
 import { defineConfig } from "vite";
-import packageConfig from "../../package.json";
+import packageConfig from "../../package.json" with { type: "json" };
 
 const dirname =
-  typeof __dirname !== "undefined"
-    ? __dirname
+  typeof import.meta.dirname !== "undefined"
+    ? import.meta.dirname
     : path.dirname(fileURLToPath(import.meta.url));
 
 function multiPageEntrypointsPlugin() {
@@ -64,9 +64,9 @@ export default defineConfig({
   base: `/${packageConfig.name}/`,
   plugins: [react(), multiPageEntrypointsPlugin()],
   root: "src",
-  cacheDir: path.resolve(__dirname, "node_modules", ".vite"),
+  cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
   build: {
-    outDir: path.resolve(__dirname, "dist"),
+    outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
     rolldownOptions: {
       input: ["index.html"],

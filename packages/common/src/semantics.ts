@@ -1,5 +1,6 @@
-import { printTerm, type Term, type Var } from "@/ontology";
+import { type Term, type Var } from "@/ontology";
 import { switchDiscriminatedUnion, switchEnum } from "@/utilities";
+import { printTerm } from "@/printing";
 
 export type Env = { name: Var; val: Term }[];
 

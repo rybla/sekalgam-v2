@@ -1,11 +1,10 @@
 import { parseTerm } from "@/parsing";
-import { mk, printTerm, Term } from "@/ontology";
+import { mk, Term } from "@/ontology";
+import { printTerm } from "@/printing";
 
 describe("roundtrip-print-parse", () => {
   const testRoundtrip = (name: string, t: Term) =>
-    test(name, () =>
-      expect(printTerm(parseTerm("test", printTerm(t)))).toEqual(t)
-    );
+    test(name, () => expect(parseTerm("test", printTerm(t))).toEqual<Term>(t));
 
   testRoundtrip("variable", mk.var("x"));
 

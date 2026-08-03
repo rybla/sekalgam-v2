@@ -1,4 +1,5 @@
 export * from "./ontology";
-export * from "./semantics";
 export * from "./parsing";
+export * from "./printing";
+export * from "./semantics";
 export * from "./utilities";

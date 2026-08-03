@@ -34,16 +34,16 @@ const args = run(
   }
 );
 
-switchDiscriminatedUnion(args, "type", {
-  file: (args) => {
-    const content = fs.readFileSync(args.file, { encoding: "utf-8" });
-    const t: Term = parseTerm(args.file, content);
-    const v = interpret([], t, "eval");
-    console.log(printTerm(v));
-  },
-  term: (_args) => {},
-});
+try {
+  const t: Term = switchDiscriminatedUnion(args, "type", {
+    file: (args) =>
+      parseTerm(args.file, fs.readFileSync(args.file, { encoding: "utf-8" })),
+    term: (args) => parseTerm("stdin", args.term),
+  });
 
-// if(args.)
-
-// args
+  const v = interpret([], t, "eval");
+  console.log(printTerm(v));
+} catch (err) {
+  console.error(err);
+  process.exit(1);
+}

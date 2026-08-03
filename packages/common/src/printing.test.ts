@@ -1,4 +1,5 @@
-import { mk, printTerm } from "@/ontology";
+import { mk } from "@/ontology";
+import { printTerm } from "@/printing";
 
 describe("printing", () => {
   test("print variable", () => {
