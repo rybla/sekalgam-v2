@@ -14,7 +14,6 @@
   "dependencies": {
     "@optique/core": "^1.2.0",
     "@optique/run": "^1.2.0",
-    "backend": "workspace:*",
     "common": "workspace:*"
   },
   "devDependencies": {

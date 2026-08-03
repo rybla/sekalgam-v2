@@ -1,16 +1,19 @@
 {
-  "composite": true,
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "composite": true,
     "target": "esnext",
     "lib": ["es2024", "DOM"],
     "module": "esnext",
     "types": ["vite/client"],
     "jsx": "react-jsx",
-    "noEmit": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "resolveJsonModule": true,
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "test-util", ".storybook/**/*"]
+  "include": ["src", "test-util", ".storybook/**/*", "src/**/*.json"],
+  "references": [{ "path": "../common" }]
 }

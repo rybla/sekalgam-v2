@@ -1,15 +1,18 @@
 {
-  "composite": true,
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "composite": true,
     "types": ["node"],
     "target": "esnext",
     "lib": ["es2024"],
     "module": "esnext",
-    "noEmit": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "references": [{ "path": "../common" }]
 }
