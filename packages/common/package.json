@@ -9,6 +9,6 @@
     "@sinclair/typebox": "^0.34.52"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   }
 }
