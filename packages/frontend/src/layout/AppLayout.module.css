@@ -1,0 +1,6 @@
+.nav-link-active {
+  background-color: color-mix(
+    var(--mantine-color-anchor),
+    var(--mantine-color-default) 90%
+  );
+}

@@ -1,4 +1,4 @@
-import ArticleLayout from "@/layout/ArticleLayout";
+import AppLayout from "../layout/AppLayout";
 
 /**
  * The "About" page.
@@ -6,8 +6,8 @@ import ArticleLayout from "@/layout/ArticleLayout";
  */
 export default function About() {
   return (
-    <ArticleLayout title={"About"}>
+    <AppLayout title={"About"}>
       <div>About page content</div>
-    </ArticleLayout>
+    </AppLayout>
   );
 }

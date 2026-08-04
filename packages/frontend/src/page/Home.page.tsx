@@ -1,4 +1,4 @@
-import ArticleLayout from "@/layout/ArticleLayout";
+import AppLayout from "../layout/AppLayout";
 
 /**
  * The "Home" page.
@@ -6,8 +6,8 @@ import ArticleLayout from "@/layout/ArticleLayout";
  */
 export default function Home() {
   return (
-    <ArticleLayout title={"Home"}>
+    <AppLayout title={"Home"}>
       <div>Home page content</div>
-    </ArticleLayout>
+    </AppLayout>
   );
 }

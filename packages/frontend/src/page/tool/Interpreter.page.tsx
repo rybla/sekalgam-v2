@@ -1,13 +1,13 @@
-import DashboardLayout from "@/layout/DashboardLayout";
+import AppLayout from "@/layout/AppLayout";
 
 /**
- * The Interpreter" page.
- * @returns the rendered Interpreter" page component.
+ * The "Interpreter" page.
+ * @returns the rendered "Interpreter" page component.
  */
 export default function Interpreter() {
   return (
-    <DashboardLayout title={"Interpreter"}>
+    <AppLayout title={"Interpreter"}>
       <div>Interpreter page content</div>
-    </DashboardLayout>
+    </AppLayout>
   );
 }
