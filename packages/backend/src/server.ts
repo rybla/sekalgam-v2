@@ -5,7 +5,6 @@ import { Hono } from "hono";
 import fs from "fs";
 import path from "path";
 import z from "zod";
-// import packageInfo from "@/packageInfo.json";
 
 export type ApiType = Output<typeof createServer>;
 
