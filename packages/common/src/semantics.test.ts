@@ -8,3 +8,11 @@ describe("norm", () => {
     ).toEqual<Term>(mk.var("x"));
   });
 });
+
+describe("eval", () => {
+  test("eval identity application", () => {
+    const id = mk.lam("x", mk.var("x"));
+    const app = mk.app(id, id);
+    expect(interpret([], app, "eval")).toEqual<Term>(id);
+  });
+});

@@ -30,12 +30,13 @@ export const interpret = (
     App: (t) =>
       switchEnum(mode, {
         eval: () => {
-          if (t.fun.type !== "Lam") {
+          const fun = interpret(s, t.fun, mode);
+          if (fun.type !== "Lam") {
             throw new Error(`Malformed application: ${printTerm(t)}`);
           }
           return interpret(
-            [{ name: t.fun.param, val: t.arg }, ...s],
-            t.fun.body,
+            [{ name: fun.param, val: t.arg }, ...s],
+            fun.body,
             mode
           );
         },
