@@ -30,8 +30,6 @@ function createApi() {
     }
   );
 
-  api.get("/test", (c) => c.json({ text: `Hello world!` }));
-
   return api;
 }
 

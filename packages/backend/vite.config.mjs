@@ -17,8 +17,14 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       devServer({
-        entry: "index.ts",
+        entry: "server.ts",
         adapter: nodeAdapter,
+        exclude: [
+          /^\/@.+$/,
+          /\?t\=\d+$/,
+          /^\/node_modules\/.*/,
+          /^\/\.vite\/.*/,
+        ],
       }),
     ],
     build: {

@@ -12,6 +12,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "exe", "src/**/*.json", "index.ts"],
+  "include": ["src", "exe", "src/**/*.json", "server.ts"],
   "references": [{ "path": "../common" }]
 }
