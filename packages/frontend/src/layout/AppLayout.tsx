@@ -72,7 +72,9 @@ export default function ArticleLayout(props: {
               size="sm"
               aria-label="Toggle navigation"
             />
-            <Text>{props.title}</Text>
+            <Group grow>
+              <Text>{props.title}</Text>
+            </Group>
           </Group>
           <Group align="center">
             <ThemeToggle />

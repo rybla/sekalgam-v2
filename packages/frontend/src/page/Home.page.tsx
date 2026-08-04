@@ -1,3 +1,5 @@
+import { Anchor } from "@mantine/core";
+import { Link } from "react-router-dom";
 import AppLayout from "../layout/AppLayout";
 
 /**
@@ -7,7 +9,9 @@ import AppLayout from "../layout/AppLayout";
 export default function Home() {
   return (
     <AppLayout title={"Home"}>
-      <div>Home page content</div>
+      <Anchor component={Link} to={"/tool/SimpleInterpreter"}>
+        {"tool/Interpreter"}
+      </Anchor>
     </AppLayout>
   );
 }
