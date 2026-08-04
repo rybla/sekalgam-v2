@@ -63,12 +63,14 @@ export default function ArticleLayout(props: {
               onClick={toggleMobile}
               hiddenFrom="sm"
               size="sm"
+              aria-label="Toggle navigation"
             />
             <Burger
               opened={desktopOpened}
               onClick={toggleDesktop}
               visibleFrom="sm"
               size="sm"
+              aria-label="Toggle navigation"
             />
             <Text>{props.title}</Text>
           </Group>
@@ -100,7 +102,6 @@ export default function ArticleLayout(props: {
                   to={page.route}
                   className={`${classes["nav-link"]} ${isActive ? classes["nav-link-active"] : ""}`}
                   data-text={page.name}
-                  p="4"
                 >
                   <Text>{page.name}</Text>
                 </Anchor>
