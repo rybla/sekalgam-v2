@@ -12,7 +12,7 @@
     "db:generate": "drizzle-kit --config drizzle.config.js generate",
     "db:migrate": "tsx --env-file=.env exe/db-migrate.ts",
     "env:initialize": "tsx exe/env-initialize.ts",
-    "dev": "tsx watch --env-file=.env exe/serve.ts",
+    "dev": "vite",
     "start": "node --env-file=.env dist/serve.js"
   },
   "dependencies": {
@@ -30,6 +30,7 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.7.2",
     "@eslint/js": "^10.0.1",
+    "@hono/vite-dev-server": "^0.26.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.1.1",
     "drizzle-kit": "^0.31.10",

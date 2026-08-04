@@ -30,6 +30,8 @@ function createApi() {
     }
   );
 
+  api.get("/test", (c) => c.json({ text: `Hello world!` }));
+
   return api;
 }
 
@@ -38,8 +40,6 @@ function createApi() {
  * @returns The server instance.
  */
 export function createServer() {
-  console.log("Starting backend server...");
-
   const app = new Hono();
 
   app.route("/api", createApi());
