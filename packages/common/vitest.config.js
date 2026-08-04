@@ -1,5 +1,5 @@
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "url";
+import { dirname, resolve } from "path";
 import { defineConfig } from "vitest/config";
 
 const __filename = fileURLToPath(import.meta.url);
