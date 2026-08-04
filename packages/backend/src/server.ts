@@ -44,15 +44,12 @@ export function createServer() {
 
   app.route("/api", createApi());
 
-  const frontendDistPathCandidates = [
-    path.resolve(import.meta.dirname, "../../../frontend/dist"),
-    path.resolve(import.meta.dirname, "../../frontend/dist"),
-  ];
+  const frontendDistPath =
+    typeof FRONTEND_DIST_PATH !== "undefined"
+      ? FRONTEND_DIST_PATH
+      : path.resolve(import.meta.dirname, "../../frontend/dist");
 
-  const frontendDistPath = frontendDistPathCandidates.find((p) =>
-    fs.existsSync(p)
-  );
-  if (frontendDistPath === undefined) {
+  if (!fs.existsSync(frontendDistPath)) {
     throw new Error("Failed to located frontend distribution path.");
   }
 

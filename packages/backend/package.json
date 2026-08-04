@@ -7,13 +7,13 @@
     "lint": "eslint --fix .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --project tsconfig.build.json",
+    "build": "vite build",
     "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
     "db:generate": "drizzle-kit --config drizzle.config.js generate",
     "db:migrate": "tsx --env-file=.env exe/db-migrate.ts",
     "env:initialize": "tsx exe/env-initialize.ts",
     "dev": "tsx watch --env-file=.env exe/serve.ts",
-    "start": "node --env-file=.env dist/exe/serve.js"
+    "start": "node --env-file=.env dist/serve.js"
   },
   "dependencies": {
     "@hono/node-server": "^2.0.12",

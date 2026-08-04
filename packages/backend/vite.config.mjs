@@ -8,9 +8,20 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
-    rolldownOptions: {
-      input: ["./exe/serve.ts"],
+    lib: {
+      entry: path.resolve(import.meta.dirname, "exe/serve.ts"),
+      formats: ["es"],
+      fileName: "serve.js",
     },
+    ssr: true,
+  },
+  ssr: {
+    noExternal: true,
+  },
+  define: {
+    FRONTEND_DIST_PATH: JSON.stringify(
+      path.resolve(import.meta.dirname, "../frontend/dist")
+    ),
   },
   resolve: {
     tsconfigPaths: true,
