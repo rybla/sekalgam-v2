@@ -1,0 +1,37 @@
+/// <reference types="vitest/config" />
+
+import path from "path";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
+  build: {
+    outDir: path.resolve(import.meta.dirname, "dist"),
+    emptyOutDir: true,
+    rolldownOptions: {
+      input: ["./exe/serve.ts"],
+    },
+  },
+  resolve: {
+    tsconfigPaths: true,
+    alias: {
+      "@": path.resolve(import.meta.dirname, "src"),
+    },
+  },
+  test: {
+    globals: true,
+    environment: "node",
+    setupFiles: path.resolve(import.meta.dirname, "vitest.setup.mjs"),
+    projects: [
+      {
+        extends: true,
+        root: import.meta.dirname,
+        test: {
+          name: "unit",
+          include: ["**/*.test.ts"],
+          setupFiles: [],
+        },
+      },
+    ],
+  },
+});

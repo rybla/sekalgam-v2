@@ -1,12 +1,13 @@
 /// <reference types="vitest/config" />
+
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import fs from "fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath } from "url";
 import path from "path";
 import { defineConfig } from "vite";
-import packageConfig from "../../package.json" with { type: "json" };
+import packageInfo from "./src/packageInfo.json" with { type: "json" };
 
 const dirname =
   typeof import.meta.dirname !== "undefined"
@@ -60,8 +61,9 @@ function multiPageEntrypointsPlugin() {
     },
   };
 }
+
 export default defineConfig({
-  base: `/${packageConfig.name}/`,
+  // base: `/${packageInfo.name}/`,
   plugins: [react(), multiPageEntrypointsPlugin()],
   root: "src",
   cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
