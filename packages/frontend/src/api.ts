@@ -1,4 +1,4 @@
-import type { ApiType } from "backend/server";
+import type { ApiType } from "backend/api";
 import type { EndpointName, Endpoints } from "common";
 import { hc } from "hono/client";
 

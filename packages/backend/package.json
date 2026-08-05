@@ -4,8 +4,8 @@
   "type": "module",
   "types": "./server.ts",
   "exports": {
-    "./server": {
-      "types": "./server.ts"
+    "./api": {
+      "types": "./src/api.ts"
     }
   },
   "scripts": {
