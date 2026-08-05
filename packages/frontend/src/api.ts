@@ -8,7 +8,7 @@ export const requestEndpoint = async <Name extends EndpointName>(
   name: Name,
   input: Endpoints[Name]["input"]
 ): Promise<Endpoints[Name]["output"]> => {
-  const response = await client.index.$post({
+  const response = await client["index"]["$post"]({
     json: { name, input },
   });
   if (!response.ok) {

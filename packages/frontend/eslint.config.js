@@ -16,8 +16,112 @@ import eslint_typescript from "typescript-eslint";
 import tsconfig from "./tsconfig.json" with { type: "json" };
 
 // --------------------------------
+// helpers for index signature access
+// --------------------------------
+
+const isIndexedPropertyAccess = (checker, services, node) => {
+  let memberNode = node;
+  if (
+    memberNode &&
+    memberNode.type !== "MemberExpression" &&
+    memberNode.parent?.type === "MemberExpression"
+  ) {
+    memberNode = memberNode.parent;
+  }
+  if (!memberNode || memberNode.type !== "MemberExpression") {
+    return false;
+  }
+
+  const property = memberNode.property;
+  let propertyName;
+  if (!memberNode.computed && property.type === "Identifier") {
+    propertyName = property.name;
+  } else if (
+    memberNode.computed &&
+    property.type === "Literal" &&
+    typeof property.value === "string"
+  ) {
+    propertyName = property.value;
+  } else {
+    return false;
+  }
+
+  const tsNode = services.esTreeNodeToTSNodeMap.get(memberNode.object);
+  if (!tsNode) {
+    return false;
+  }
+
+  const type = checker.getTypeAtLocation(tsNode);
+  if (!type) {
+    return false;
+  }
+
+  const checkType = (t) => {
+    if (t.flags & ts.TypeFlags.Union) {
+      return t.types.some((constituent) => checkType(constituent));
+    }
+
+    const indexInfos = checker.getIndexInfosOfType(t);
+    const propSymbol = checker.getPropertyOfType(t, propertyName);
+    const isExplicitlyDeclared =
+      !!propSymbol?.declarations && propSymbol.declarations.length > 0;
+
+    // Standard index signatures (e.g. { [key: string]: T }, Record<string, T>)
+    if (indexInfos.length > 0 && !isExplicitlyDeclared) {
+      return true;
+    }
+
+    // Mapped types without explicit property declarations (e.g. Hono client index signatures)
+    if (propSymbol && !isExplicitlyDeclared && propSymbol.links?.mappedType) {
+      return true;
+    }
+
+    return false;
+  };
+
+  return checkType(type);
+};
+
+// --------------------------------
 // custom plugins
 // --------------------------------
+
+const baseDotNotationRule = eslint_typescript.plugin.rules["dot-notation"];
+
+const wrappedDotNotationRule = {
+  ...baseDotNotationRule,
+  create(context) {
+    const services = context.sourceCode.parserServices;
+    const checker =
+      services && services.program && services.esTreeNodeToTSNodeMap
+        ? services.program.getTypeChecker()
+        : null;
+
+    const proxyContext = Object.create(context, {
+      report: {
+        value: function (descriptor) {
+          if (
+            descriptor.messageId === "useDot" &&
+            checker &&
+            services &&
+            descriptor.node
+          ) {
+            if (isIndexedPropertyAccess(checker, services, descriptor.node)) {
+              return;
+            }
+          }
+          return context.report(descriptor);
+        },
+        writable: true,
+        configurable: true,
+      },
+    });
+
+    return baseDotNotationRule.create(proxyContext);
+  },
+};
+
+eslint_typescript.plugin.rules["dot-notation"] = wrappedDotNotationRule;
 
 const eslint_indexSignaturePropertyAccessRequiresBracketNotation = {
   rules: {
@@ -49,33 +153,7 @@ const eslint_indexSignaturePropertyAccessRequiresBracketNotation = {
               return;
             }
 
-            const tsNode = services.esTreeNodeToTSNodeMap.get(node.object);
-            if (!tsNode) {
-              return;
-            }
-
-            const type = checker.getTypeAtLocation(tsNode);
-            if (!type) {
-              return;
-            }
-
-            const isIndexedAccess = (t) => {
-              if (t.flags & ts.TypeFlags.Union) {
-                return t.types.some((constituent) =>
-                  isIndexedAccess(constituent)
-                );
-              }
-
-              const indexInfos = checker.getIndexInfosOfType(t);
-              if (indexInfos.length === 0) {
-                return false;
-              }
-
-              const hasProp = checker.getPropertyOfType(t, property.name);
-              return !hasProp;
-            };
-
-            if (isIndexedAccess(type)) {
+            if (isIndexedPropertyAccess(checker, services, node)) {
               context.report({
                 node: property,
                 message: `Property '${property.name}' comes from an index signature, so it must be accessed with bracket notation.`,
@@ -157,7 +235,7 @@ export default defineConfig([
       "dot-notation": "off",
       "@typescript-eslint/dot-notation": [
         "error",
-        { allowIndexSignaturePropertyAccess: false },
+        { allowIndexSignaturePropertyAccess: true },
       ],
       "index-signature-property-access-requires-bracket-notation/bracket-notation-for-indexed-types":
         "error",
