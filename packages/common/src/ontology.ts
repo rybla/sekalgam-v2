@@ -26,10 +26,10 @@ export const TermModule = Type.Module({
   }),
 });
 
-export const Term = TermModule.Term;
-export const VarTerm = TermModule.Var;
-export const LamTerm = TermModule.Lam;
-export const AppTerm = TermModule.App;
+export const Term = TermModule["Term"];
+export const VarTerm = TermModule["Var"];
+export const LamTerm = TermModule["Lam"];
+export const AppTerm = TermModule["App"];
 
 export type SubTermPosition = "Lam.body" | "App.fun" | "App.arg";
 
