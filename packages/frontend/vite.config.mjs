@@ -110,6 +110,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    exclude: ["**/node_modules/**", "**/dist/**"],
     setupFiles: path.resolve(dirname, "vitest.setup.mjs"),
     projects: [
       {

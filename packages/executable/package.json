@@ -5,7 +5,7 @@
   "scripts": {
     "format": "prettier --log-level error --write .",
     "lint": "eslint --fix .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc",
     "test": "vitest run",
     "build": "tsc --project tsconfig.build.json",
     "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",

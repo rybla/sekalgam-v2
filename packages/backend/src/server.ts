@@ -6,6 +6,8 @@ import Type from "typebox";
 import { handleEndpoint } from "./api";
 import type { Output } from "common";
 
+declare const FRONTEND_DIST_PATH: string;
+
 export type ApiType = Output<typeof createApi>;
 
 /**

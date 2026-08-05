@@ -6,6 +6,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
+  define: {
+    FRONTEND_DIST_PATH: JSON.stringify(resolve(__dirname, "../frontend/dist")),
+  },
   resolve: {
     alias: {
       "@": resolve(__dirname, "./src"),
