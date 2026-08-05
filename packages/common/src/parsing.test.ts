@@ -1,5 +1,5 @@
+import { mk, type Term } from "@/ontology";
 import { parseTerm } from "@/parsing";
-import { mk, Term } from "@/ontology";
 import { printTerm } from "@/printing";
 
 describe("roundtrip-print-parse", () => {

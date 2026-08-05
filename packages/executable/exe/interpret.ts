@@ -6,7 +6,7 @@ import {
   parseTerm,
   printTerm,
   switchDiscriminatedUnion,
-  Term,
+  type Term,
 } from "common";
 import fs from "fs";
 

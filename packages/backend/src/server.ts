@@ -1,35 +1,34 @@
 import { serveStatic } from "@hono/node-server/serve-static";
-import { zValidator } from "@hono/zod-validator";
-import type { Output } from "common";
-import { Hono } from "hono";
+import { tbValidator } from "@hono/typebox-validator";
 import fs from "fs";
-import path from "path";
-import z from "zod";
+import { Hono } from "hono";
+import Type from "typebox";
+import { handleEndpoint } from "./api";
+import type { Output } from "common";
 
-export type ApiType = Output<typeof createServer>;
+export type ApiType = Output<typeof createApi>;
 
 /**
  * Create API server instance.
  * @returns the API server instance.
  */
 function createApi() {
-  const api = new Hono();
-
-  api.post(
-    "/test",
-    zValidator(
+  return new Hono().post(
+    "/",
+    tbValidator(
       "json",
-      z.object({
-        input: z.string(),
+      Type.Object({
+        name: Type.String(),
+        input: Type.Unknown(),
       })
     ),
-    (c) => {
-      const body = c.req.valid("json");
-      return c.json({ text: `Hello world! Input: ${body.input}` });
+    async (c) => {
+      const { name, input } = c.req.valid("json");
+      // @ts-expect-error -- The contract expected of handleEndpoint is guaranteed by the client's interface to the API
+      const output = await handleEndpoint(name, input);
+      return c.json(output);
     }
   );
-
-  return api;
 }
 
 /**
@@ -41,16 +40,11 @@ export function createServer() {
 
   app.route("/api", createApi());
 
-  const frontendDistPath =
-    typeof FRONTEND_DIST_PATH !== "undefined"
-      ? FRONTEND_DIST_PATH
-      : path.resolve(import.meta.dirname, "../../frontend/dist");
-
-  if (!fs.existsSync(frontendDistPath)) {
+  if (!fs.existsSync(FRONTEND_DIST_PATH)) {
     throw new Error("Failed to located frontend distribution path.");
   }
 
-  app.use("/*", serveStatic({ root: frontendDistPath }));
+  app.use("/*", serveStatic({ root: FRONTEND_DIST_PATH }));
 
   return app;
 }

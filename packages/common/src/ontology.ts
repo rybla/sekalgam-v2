@@ -1,38 +1,35 @@
-import { Type, type Static, type TSchema } from "@sinclair/typebox";
+import Type, { type Static } from "typebox";
 
 export type Var = Static<typeof Var>;
 export const Var = Type.String();
 
-export type VarTerm = { type: "Var"; ref: string };
-export const VarTerm = Type.Object({
-  type: Type.Literal("Var"),
-  ref: Var,
-});
+export type Term = Type.Static<typeof TermModule.Term>;
+export type VarTerm = Type.Static<typeof TermModule.Var>;
+export type LamTerm = Type.Static<typeof TermModule.Lam>;
+export type AppTerm = Type.Static<typeof TermModule.App>;
 
-export type LamTerm = { type: "Lam"; param: string; body: Term };
-export const LamTerm = <Term extends TSchema>(Term: Term) =>
-  Type.Object({
+export const TermModule = Type.Module({
+  Term: Type.Union([Type.Ref("Var"), Type.Ref("Lam"), Type.Ref("App")]),
+  Var: Type.Object({
+    type: Type.Literal("Var"),
+    ref: Var,
+  }),
+  Lam: Type.Object({
     type: Type.Literal("Lam"),
     param: Var,
-    body: Term,
-  });
-
-export type AppTerm = { type: "App"; fun: Term; arg: Term };
-export const AppTerm = <Term extends TSchema>(Term: Term) =>
-  Type.Object({
+    body: Type.Ref("Term"),
+  }),
+  App: Type.Object({
     type: Type.Literal("App"),
-    fun: Term,
-    arg: Term,
-  });
+    fun: Type.Ref("Term"),
+    arg: Type.Ref("Term"),
+  }),
+});
 
-export type Term =
-  | { type: "Var"; ref: string }
-  | { type: "Lam"; param: string; body: Term }
-  | { type: "App"; fun: Term; arg: Term };
-
-export const Term = Type.Recursive((Term) =>
-  Type.Union([VarTerm, LamTerm(Term), AppTerm(Term)])
-);
+export const Term = TermModule.Term;
+export const VarTerm = TermModule.Var;
+export const LamTerm = TermModule.Lam;
+export const AppTerm = TermModule.App;
 
 export type SubTermPosition = "Lam.body" | "App.fun" | "App.arg";
 
