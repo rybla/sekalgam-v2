@@ -7,7 +7,6 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import path from "path";
 import { defineConfig } from "vite";
-import { hostname, port } from "backend/constants";
 import packageInfo from "./src/packageInfo.json" with { type: "json" };
 
 const dirname =

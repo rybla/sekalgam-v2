@@ -5,10 +5,14 @@
   "types": "./server.ts",
   "exports": {
     "./api": {
-      "types": "./src/api.ts"
+      "types": "./api.ts",
+      "import": "./api.ts",
+      "default": "./api.ts"
     },
     "./db": {
-      "types": "./src/db/index.ts"
+      "types": "./db.ts",
+      "import": "./db.ts",
+      "default": "./db.ts"
     }
   },
   "scripts": {

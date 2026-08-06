@@ -12,6 +12,14 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "exe", "src/**/*.json", "drizzle.config.ts", "server.ts"],
+  "include": [
+    "src",
+    "exe",
+    "src/**/*.json",
+    "drizzle.config.ts",
+    "server.ts",
+    "api.ts",
+    "db.ts"
+  ],
   "references": [{ "path": "../common" }]
 }
