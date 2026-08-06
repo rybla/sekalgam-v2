@@ -1,0 +1,17 @@
+.card {
+  border: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-body);
+}
+
+.featureBox {
+  border: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-default);
+  border-radius: var(--mantine-radius-sm);
+  padding: var(--mantine-spacing-sm);
+}
+
+.commandCode {
+  font-family: var(--mantine-font-family-monospace);
+  color: var(--mantine-color-text);
+  background-color: var(--mantine-color-default);
+}
