@@ -1,4 +1,4 @@
-import { Anchor, Stack } from "@mantine/core";
+import { Anchor, Container, Stack } from "@mantine/core";
 import { Link } from "react-router-dom";
 import AppLayout from "../layout/AppLayout";
 
@@ -9,11 +9,13 @@ import AppLayout from "../layout/AppLayout";
 export default function Home() {
   return (
     <AppLayout title={"Home"}>
-      <Stack gap="0">
-        <Anchor p="sm" component={Link} to={"/tool/SimpleInterpreter"}>
-          {"tool/Interpreter"}
-        </Anchor>
-      </Stack>
+      <Container size="lg" py="xl">
+        <Stack gap="0">
+          <Anchor p="sm" component={Link} to={"/tool/SimpleInterpreter"}>
+            {"tool/Interpreter"}
+          </Anchor>
+        </Stack>
+      </Container>
     </AppLayout>
   );
 }
