@@ -6,13 +6,13 @@
   "exports": {
     "./api": {
       "types": "./api.ts",
-      "import": "./api.ts",
-      "default": "./api.ts"
+      "import": "./empty.js",
+      "default": "./empty.js"
     },
     "./db": {
       "types": "./db.ts",
-      "import": "./db.ts",
-      "default": "./db.ts"
+      "import": "./empty.js",
+      "default": "./empty.js"
     }
   },
   "scripts": {

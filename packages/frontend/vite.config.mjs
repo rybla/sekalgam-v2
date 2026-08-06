@@ -4,10 +4,9 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import fs from "fs";
-import { fileURLToPath } from "url";
 import path from "path";
+import { fileURLToPath } from "url";
 import { defineConfig } from "vite";
-import packageInfo from "./src/packageInfo.json" with { type: "json" };
 
 const dirname =
   typeof import.meta.dirname !== "undefined"
@@ -66,6 +65,9 @@ export default defineConfig({
   plugins: [react(), multiPageEntrypointsPlugin()],
   root: "src",
   cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
+  optimizeDeps: {
+    exclude: ["backend"],
+  },
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,

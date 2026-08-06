@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => {
       ssr: true,
     },
     ssr: {
-      noExternal: true,
+      external: ["better-sqlite3"],
     },
     define: {
       FRONTEND_DIST_PATH: JSON.stringify(
