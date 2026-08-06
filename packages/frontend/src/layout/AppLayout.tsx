@@ -24,13 +24,13 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 /**
- * An article layout component.
+ * An app layout component.
  * @param props The component props.
- * @param props.title The title of the article.
+ * @param props.title The title of the app.
  * @param props.children The children elements to render within the main content area.
- * @returns The rendered article layout component.
+ * @returns The rendered app layout component.
  */
-export default function ArticleLayout(props: {
+export default function AppLayout(props: {
   title: string;
   children?: ReactNode;
 }) {
