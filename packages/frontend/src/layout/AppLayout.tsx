@@ -29,7 +29,7 @@ export default function ArticleLayout(props: {
   const [currentYear] = useState(() => new Date().getFullYear());
 
   const [mobileOpened, { toggle: toggleMobile }] = useDisclosure();
-  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(true);
+  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(false);
 
   const location = useLocation();
   const currentPath = location.pathname;
