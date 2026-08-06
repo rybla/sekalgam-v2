@@ -1,3 +1,5 @@
+export const do_ = <A>(k: () => A): A => k();
+
 export type Output<A> = A extends (...args: infer _) => infer B ? B : never;
 
 /**
