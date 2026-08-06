@@ -1,5 +1,4 @@
 import type { ApiType } from "backend/api";
-import { hostname, port, protocol } from "backend/constants";
 import {
   EndpointSchemas,
   type EndpointHandler,
@@ -8,7 +7,7 @@ import {
 } from "common";
 import { hc } from "hono/client";
 
-const client = hc<ApiType>(`${protocol}://${hostname}:${port}/api`);
+const client = hc<ApiType>("/api");
 
 export const handler: EndpointHandler = (async (
   name: string,

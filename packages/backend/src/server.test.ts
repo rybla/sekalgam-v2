@@ -1,7 +1,22 @@
-import { createServer } from "./server";
+import { createServer } from "@/server";
 
 describe("server", () => {
   const app = createServer();
+
+  test('OPTIONS "/api" preflight', async () => {
+    const res = await app.request("http://localhost/api", {
+      method: "OPTIONS",
+      headers: {
+        Origin: "http://localhost:5173",
+        "Access-Control-Request-Headers": "content-type",
+      },
+    });
+    expect(res.status).toBe(204);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    expect(res.headers.get("access-control-allow-headers")).toBe(
+      "content-type"
+    );
+  });
 
   test('POST "/api" responds with JSON', async () => {
     const res = await app.request("http://localhost/api", {
