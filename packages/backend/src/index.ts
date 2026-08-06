@@ -1,7 +1,7 @@
-import env from "@/env";
-import { createServer } from "@/server";
+import env from "./env";
+import { createServer } from "./server";
 import * as nodeServer from "@hono/node-server";
-import { connect } from "@/db";
+import { connect } from "./db/index";
 
 export const create = () => {
   const db = connect(env.DATABASE_URL);

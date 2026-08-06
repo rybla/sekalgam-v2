@@ -1,9 +1,9 @@
-import { createApi } from "@/api";
+import { createApi } from "./api";
 import { serveStatic } from "@hono/node-server/serve-static";
 import fs from "fs";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import type { Db } from "@/db";
+import type { Db } from "./db/index";
 
 /**
  * Create server instance.

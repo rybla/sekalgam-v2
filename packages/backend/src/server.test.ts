@@ -1,7 +1,7 @@
-import { connect, migrate } from "@/db/common";
-import { evaluationsTable } from "@/db/schema";
-import env from "@/env";
-import { createServer } from "@/server";
+import { connect, migrate } from "./db/common";
+import { evaluationsTable } from "./db/schema";
+import env from "./env";
+import { createServer } from "./server";
 import { parseTerm } from "common";
 
 describe("server", () => {

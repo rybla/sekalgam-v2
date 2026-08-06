@@ -1,4 +1,4 @@
-import { EnvParser, EnvSchema } from "@/EnvSchema";
+import { EnvParser, EnvSchema } from "../src/EnvSchema";
 import { argument, object } from "@optique/core";
 import { path, run } from "@optique/run";
 import { do_ } from "common";

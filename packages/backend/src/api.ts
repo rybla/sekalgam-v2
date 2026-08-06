@@ -1,4 +1,4 @@
-import { getOutput, type Db } from "@/db/index";
+import { getOutput, type Db } from "./db/index";
 import { tbValidator } from "@hono/typebox-validator";
 import {
   ParsingError,

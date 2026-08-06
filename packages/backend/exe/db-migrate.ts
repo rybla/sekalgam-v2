@@ -1,5 +1,5 @@
-import { migrate } from "@/db/common";
-import env from "@/env";
+import { migrate } from "../src/db/common";
+import env from "../src/env";
 import fs from "fs";
 import path from "path";
 
@@ -16,7 +16,7 @@ try {
   }
 
   console.log("Connecting to database...");
-  const { connect } = await import("@/db");
+  const { connect } = await import("../src/db/index");
   const db = connect(env.DATABASE_URL);
   console.log("Successfully connected to database!");
 

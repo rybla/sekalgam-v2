@@ -1,2 +1,2 @@
-import { serve } from "@/index";
+import { serve } from "../src/index";
 serve();

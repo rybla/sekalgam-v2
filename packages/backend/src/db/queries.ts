@@ -1,4 +1,4 @@
-import { evaluationsTable } from "@/db/schema";
+import { evaluationsTable } from "./schema";
 import type { Term } from "common";
 import { eq } from "drizzle-orm";
 import type { Db } from "./common";
