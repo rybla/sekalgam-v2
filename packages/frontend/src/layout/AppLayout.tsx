@@ -20,7 +20,7 @@ import {
   FolderOpenIcon,
   FolderSimpleIcon,
 } from "@phosphor-icons/react";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 /**
@@ -44,51 +44,56 @@ export default function ArticleLayout(props: {
   const location = useLocation();
   const currentRoute = location.pathname;
 
-  const siteTree = Object.values(pages).reduce<TreeNodeData>(
-    (root, page) => {
-      const parts = page.route.split("/").filter((part) => part !== "");
+  const siteTreeData = useMemo<TreeNodeData[]>(() => {
+    const root = Object.values(pages).reduce<TreeNodeData>(
+      (rootNode, page) => {
+        const parts = page.route.split("/").filter((part) => part !== "");
 
-      let node: TreeNodeData = root;
-      for (let i = 0; i < parts.length; i++) {
-        const part = parts[i]!;
-        if (node.children === undefined) {
-          node.hasChildren = true;
-          node.children = [];
-        }
-
-        if (node.children.find((child) => child.value === part) === undefined) {
-          if (i === parts.length - 1) {
-            node.children.push({
-              label: (
-                <Anchor component={Link} to={page.route}>
-                  {part}
-                </Anchor>
-              ),
-              value: part,
-              nodeProps: {
-                route: page.route,
-                isActive: page.route === currentRoute,
-              },
-            });
-          } else {
-            node.children.push({
-              label: <Text>{part}</Text>,
-              value: part,
-            });
+        let node: TreeNodeData = rootNode;
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i]!;
+          if (node.children === undefined) {
+            node.hasChildren = true;
+            node.children = [];
           }
-          node = node.children.find((child) => child.value === part)!;
+
+          if (
+            node.children.find((child) => child.value === part) === undefined
+          ) {
+            if (i === parts.length - 1) {
+              node.children.push({
+                label: (
+                  <Anchor component={Link} to={page.route}>
+                    {part}
+                  </Anchor>
+                ),
+                value: part,
+                nodeProps: {
+                  route: page.route,
+                },
+              });
+            } else {
+              node.children.push({
+                label: <Text>{part}</Text>,
+                value: part,
+              });
+            }
+            node = node.children.find((child) => child.value === part)!;
+          }
         }
-      }
 
-      return root;
-    },
-    {
-      label: "root",
-      value: "root",
-    } satisfies TreeNodeData
-  );
+        return rootNode;
+      },
+      {
+        label: "root",
+        value: "root",
+      } satisfies TreeNodeData
+    );
 
-  console.log(siteTree);
+    return [root];
+  }, []);
+
+  // console.log(siteTreeData);
 
   return (
     <AppShell
@@ -137,11 +142,13 @@ export default function ArticleLayout(props: {
       <AppShell.Navbar className={classes["navbar"]}>
         <AppShell.Section grow component={ScrollArea}>
           <Tree
-            // tree={siteTreeController}
-            data={[siteTree]}
+            tree={siteTreeController}
+            data={siteTreeData}
             withLines
             levelOffset="sm"
-            renderNode={(payload) => <SidebarTreeNode {...payload} />}
+            renderNode={(payload) => (
+              <SidebarTreeNode {...payload} currentRoute={currentRoute} />
+            )}
           ></Tree>
         </AppShell.Section>
       </AppShell.Navbar>
@@ -159,6 +166,7 @@ export default function ArticleLayout(props: {
  * @param root0.expanded TODO
  * @param root0.hasChildren TODO
  * @param root0.elementProps TODO
+ * @param root0.currentRoute The current active route pathname.
  * @returns TODO
  */
 function SidebarTreeNode({
@@ -166,7 +174,10 @@ function SidebarTreeNode({
   expanded,
   hasChildren,
   elementProps,
-}: RenderTreeNodePayload) {
+  currentRoute,
+}: RenderTreeNodePayload & { currentRoute?: string }) {
+  const isActive = node.nodeProps?.["route"] === currentRoute;
+
   return (
     <Group gap={6} {...elementProps}>
       {hasChildren ? (
@@ -178,13 +189,7 @@ function SidebarTreeNode({
       ) : (
         <FileTextIcon size={14} />
       )}
-      <span
-        className={
-          node.nodeProps?.["isActive"] === true
-            ? classes["nav-link-active"]
-            : ""
-        }
-      >
+      <span className={isActive ? classes["nav-link-active"] : ""}>
         {node.label}
       </span>
     </Group>
