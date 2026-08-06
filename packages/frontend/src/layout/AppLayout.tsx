@@ -102,15 +102,15 @@ export default function AppLayout(props: {
   return (
     <AppShell
       className={classes["layout"]}
-      header={{ height: "60" }}
+      header={{ height: "40" }}
       navbar={{
         width: 300,
         breakpoint: "sm",
         collapsed: { mobile: !mobileOpened, desktop: !desktopOpened },
       }}
     >
-      <AppShell.Header className={classes["header"]}>
-        <Group h="100%" p="sm" align="center" justify="space-between">
+      <AppShell.Header  className={classes["header"]}>
+        <Group h="100%" px="sm" align="center" justify="space-between">
           <Group align="center">
             <Burger
               opened={mobileOpened}
@@ -133,13 +133,6 @@ export default function AppLayout(props: {
           </Group>
         </Group>
       </AppShell.Header>
-      {/*<AppShell.Footer>
-        <Group h="100%" p="sm">
-          <Text>
-            {`${packageInfo.name} – ${packageInfo.author} ${currentYear}`}
-          </Text>
-        </Group>
-      </AppShell.Footer>*/}
       <AppShell.Navbar className={classes["navbar"]}>
         <AppShell.Section p="sm" grow component={ScrollArea}>
           <Tree
