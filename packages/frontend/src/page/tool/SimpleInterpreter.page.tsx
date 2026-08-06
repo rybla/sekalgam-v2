@@ -48,6 +48,10 @@ export default function SimpleInterpreter() {
   useEffect(
     () =>
       void (async () => {
+        if (!debouncedInput.trim()) {
+          setResult(null);
+          return;
+        }
         try {
           setResult(await handlers["interpret"](debouncedInput));
         } catch (err) {

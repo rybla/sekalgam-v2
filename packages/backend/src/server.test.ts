@@ -30,6 +30,44 @@ describe("server", () => {
     expect(json).toMatch(/hello/);
   });
 
+  test('POST "/api" interpret success', async () => {
+    const res = await app.request("http://localhost/api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: "(x => x) (y => y)" }),
+    });
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json).toEqual({
+      type: "success",
+      value: {
+        type: "Lam",
+        param: "y",
+        body: { type: "Var", ref: "y" },
+      },
+    });
+  });
+
+  test('POST "/api" interpret parse error', async () => {
+    const res = await app.request("http://localhost/api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: "(x => x" }),
+    });
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json).toEqual({
+      type: "parsing-error",
+      error: {
+        inputName: "input",
+        position: { line: 0, column: 7 },
+        message: "Expected ')', found ''",
+      },
+    });
+  });
+
   test('GET "/" serves frontend index.html', async () => {
     const res = await app.request("http://localhost/");
     expect(res.status).toBe(200);

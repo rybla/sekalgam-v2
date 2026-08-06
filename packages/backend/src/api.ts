@@ -1,6 +1,8 @@
 import { tbValidator } from "@hono/typebox-validator";
 import {
-  mk,
+  ParsingError,
+  interpret,
+  parseTerm,
   type EndpointHandlers,
   type EndpointName,
   type Output,
@@ -10,10 +12,32 @@ import Type from "typebox";
 
 const handlers: EndpointHandlers = {
   interpret: async (input) => {
-    return {
-      type: "success",
-      value: mk.var(input),
-    } as const;
+    try {
+      const term = parseTerm("input", input);
+      try {
+        const value = interpret([], term);
+        return {
+          type: "success",
+          value,
+        };
+      } catch (evalErr) {
+        return {
+          type: "evaluation-error",
+          error: evalErr instanceof Error ? evalErr.message : String(evalErr),
+        };
+      }
+    } catch (parseErr) {
+      if (parseErr instanceof ParsingError) {
+        return {
+          type: "parsing-error",
+          error: parseErr.info,
+        };
+      }
+      return {
+        type: "evaluation-error",
+        error: parseErr instanceof Error ? parseErr.message : String(parseErr),
+      };
+    }
   },
   test: async (input) => {
     return `Input: ${input}`;
