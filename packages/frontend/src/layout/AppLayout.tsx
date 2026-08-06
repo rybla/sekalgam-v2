@@ -111,7 +111,7 @@ export default function AppLayout(props: {
     >
       <AppShell.Header className={classes["header"]}>
         <Group h="100%" p="sm" align="center" justify="space-between">
-          <Group grow align="center">
+          <Group align="center">
             <Burger
               opened={mobileOpened}
               onClick={toggleMobile}
@@ -126,9 +126,6 @@ export default function AppLayout(props: {
               size="sm"
               aria-label="Toggle navigation"
             />
-            {/*<Group>
-              <Text>{props.title}</Text>
-            </Group>*/}
             <Text>{props.title}</Text>
           </Group>
           <Group align="center">

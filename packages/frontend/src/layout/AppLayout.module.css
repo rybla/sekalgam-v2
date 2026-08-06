@@ -6,7 +6,8 @@
 
 .nav-link-active {
   background-color: color-mix(
-    var(--mantine-color-anchor),
-    var(--mantine-color-default) 90%
+    in srgb,
+    var(--mantine-color-anchor) 5%,
+    var(--mantine-color-default)
   );
 }
