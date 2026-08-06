@@ -21,12 +21,7 @@ import {
   SparkleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
-import {
-  printTerm,
-  switchDiscriminatedUnion,
-  Term,
-  type ParsingErrorInfo,
-} from "common";
+import { printTerm, type InterpretationOutput } from "common";
 import { useEffect, useState } from "react";
 import classes from "./SimpleInterpreter.module.css";
 
@@ -48,56 +43,25 @@ export default function SimpleInterpreter() {
 
   const isDebouncing = inputText !== debouncedInput;
 
-  const [result, setResult] = useState({
-    parseError: null as null | ParsingErrorInfo,
-    evalError: null as null | string,
-    evaluatedTerm: null as null | Term,
-    printedValue: null as null | string,
-  });
+  const [result, setResult] = useState<InterpretationOutput | null>(null);
 
   useEffect(
     () =>
       void (async () => {
         try {
-          const result = await handlers["interpret"](debouncedInput);
-          switchDiscriminatedUnion(result, "type", {
-            "parsing-error": (result) => {
-              setResult({
-                parseError: result.error,
-                evalError: null,
-                evaluatedTerm: null,
-                printedValue: null,
-              });
-            },
-            "evaluation-error": (result) => {
-              setResult({
-                parseError: null,
-                evalError: result.error,
-                evaluatedTerm: null,
-                printedValue: null,
-              });
-            },
-            success: (result) => {
-              setResult({
-                parseError: null,
-                evalError: null,
-                evaluatedTerm: null,
-                printedValue: printTerm(result.value),
-              });
-            },
-          });
+          setResult(await handlers["interpret"](debouncedInput));
         } catch (err) {
           console.error(err);
-          setResult({
-            parseError: null,
-            evalError: null,
-            evaluatedTerm: null,
-            printedValue: null,
-          });
+          setResult(null);
         }
       })(),
     [debouncedInput]
   );
+
+  const parseError = result?.type === "parsing-error" ? result.error : null;
+  const evalError = result?.type === "evaluation-error" ? result.error : null;
+  const printedValue =
+    result?.type === "success" ? printTerm(result.value) : null;
 
   const inputLines = inputText.split("\n");
 
@@ -143,7 +107,7 @@ export default function SimpleInterpreter() {
                 >
                   {"Waiting for pause (0.5s)..."}
                 </Badge>
-              ) : result.parseError ? (
+              ) : parseError ? (
                 <Badge
                   color="dark"
                   variant="filled"
@@ -174,11 +138,11 @@ export default function SimpleInterpreter() {
                   fontFamily: "var(--mantine-font-family-monospace)",
                 },
               }}
-              error={result.parseError ? true : undefined}
+              error={parseError ? true : undefined}
             />
           </Stack>
 
-          {result.parseError && (
+          {parseError && (
             <Stack gap="xs">
               <Group gap="xs">
                 <WarningCircleIcon
@@ -193,9 +157,9 @@ export default function SimpleInterpreter() {
               <div className={classes["codeContainer"]}>
                 {inputLines.map((line, idx) => {
                   const isErrorLine =
-                    result.parseError &&
-                    (result.parseError.position.line === idx ||
-                      (result.parseError.position.line >= inputLines.length &&
+                    parseError &&
+                    (parseError.position.line === idx ||
+                      (parseError.position.line >= inputLines.length &&
                         idx === inputLines.length - 1));
 
                   const lineKey = `line-${idx}-${line}`;
@@ -213,15 +177,15 @@ export default function SimpleInterpreter() {
                         </span>
                       </div>
 
-                      {isErrorLine && result.parseError && (
+                      {isErrorLine && parseError && (
                         <div className={classes["inlineErrorRow"]}>
                           <div className={classes["inlineErrorGutter"]} />
                           <div className={classes["inlineErrorContent"]}>
                             {" ".repeat(
-                              Math.max(0, result.parseError.position.column)
+                              Math.max(0, parseError.position.column)
                             )}
                             {"^--- Parsing error: "}
-                            {result.parseError.message}
+                            {parseError.message}
                           </div>
                         </div>
                       )}
@@ -237,7 +201,7 @@ export default function SimpleInterpreter() {
               {"Evaluated Output"}
             </Text>
 
-            {result.parseError ? (
+            {parseError ? (
               <Alert
                 color="red"
                 variant="filled"
@@ -248,16 +212,16 @@ export default function SimpleInterpreter() {
                   "Please fix the parse error above before evaluation can proceed."
                 }
               </Alert>
-            ) : result.evalError ? (
+            ) : evalError ? (
               <Alert
                 color="orange"
                 variant="filled"
                 icon={<LightningIcon size={18} />}
                 title="Evaluation Error"
               >
-                {result.evalError}
+                {evalError}
               </Alert>
-            ) : result.printedValue !== null ? (
+            ) : printedValue !== null ? (
               <Paper className={classes["resultContainer"]} p="md">
                 <Group justify="space-between" mb="xs">
                   <Group gap="xs">
@@ -274,7 +238,7 @@ export default function SimpleInterpreter() {
                   </Badge>
                 </Group>
                 <Code block fz="lg">
-                  {result.printedValue}
+                  {printedValue}
                 </Code>
               </Paper>
             ) : (
