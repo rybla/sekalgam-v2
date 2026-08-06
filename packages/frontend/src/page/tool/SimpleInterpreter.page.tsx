@@ -64,8 +64,9 @@ export default function SimpleInterpreter() {
 
   const parseError = result?.type === "parsing-error" ? result.error : null;
   const evalError = result?.type === "evaluation-error" ? result.error : null;
+  const cached = result?.type === "evaluated" ? result.cached : null;
   const printedValue =
-    result?.type === "success" ? printTerm(result.value) : null;
+    result?.type === "evaluated" ? printTerm(result.value) : null;
 
   const inputLines = inputText.split("\n");
 
@@ -237,9 +238,16 @@ export default function SimpleInterpreter() {
                       {"Result"}
                     </Text>
                   </Group>
-                  <Badge color="dark" size="xs" variant="filled">
-                    {"Normal Form"}
-                  </Badge>
+                  <Group gap="xs">
+                    {cached && (
+                      <Badge color="dark" size="xs" variant="filled">
+                        {"Cached"}
+                      </Badge>
+                    )}
+                    <Badge color="dark" size="xs" variant="filled">
+                      {"Normal Form"}
+                    </Badge>
+                  </Group>
                 </Group>
                 <Code block fz="lg">
                   {printedValue}

@@ -2,7 +2,7 @@ import { connect, migrate } from "./db/common";
 import { evaluationsTable } from "./db/schema";
 import env from "./env";
 import { createServer } from "./server";
-import { parseTerm } from "common";
+import { type InterpretationOutput, parseTerm } from "common";
 
 describe("server", () => {
   const db = connect(":memory:");
@@ -11,13 +11,16 @@ describe("server", () => {
   const app = createServer(db);
 
   test('OPTIONS "/api" preflight', async () => {
-    const res = await app.request("http://localhost/api", {
-      method: "OPTIONS",
-      headers: {
-        Origin: "http://localhost:5173",
-        "Access-Control-Request-Headers": "content-type",
-      },
-    });
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
+      {
+        method: "OPTIONS",
+        headers: {
+          Origin: "http://localhost:5173",
+          "Access-Control-Request-Headers": "content-type",
+        },
+      }
+    );
     expect(res.status).toBe(204);
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     expect(res.headers.get("access-control-allow-headers")).toBe(
@@ -26,11 +29,14 @@ describe("server", () => {
   });
 
   test('POST "/api" responds with JSON', async () => {
-    const res = await app.request("http://localhost/api", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "test", input: "hello" }),
-    });
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "test", input: "hello" }),
+      }
+    );
 
     expect(res.status).toBe(200);
     const json = await res.json();
@@ -38,16 +44,20 @@ describe("server", () => {
   });
 
   test('POST "/api" interpret success', async () => {
-    const res = await app.request("http://localhost/api", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "interpret", input: "(x => x) (y => y)" }),
-    });
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "interpret", input: "(x => x) (y => y)" }),
+      }
+    );
 
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json).toEqual({
-      type: "success",
+    expect(json).toEqual<InterpretationOutput>({
+      type: "evaluated",
+      cached: false,
       value: {
         type: "Lam",
         param: "y",
@@ -58,40 +68,47 @@ describe("server", () => {
 
   test('POST "/api" interpret uses cached output from database', async () => {
     const inputExpr = "z";
-    const inputTerm = parseTerm("input", inputExpr);
-    const cachedOutputTerm = { type: "Var", ref: "cached_z" } as const;
+    const term = parseTerm("input", inputExpr);
+    const cachedValue = { type: "Var", ref: "cached_z" } as const;
 
     db.insert(evaluationsTable)
       .values({
-        input: inputTerm,
-        output: cachedOutputTerm,
+        term,
+        value: cachedValue,
       })
       .run();
 
-    const res = await app.request("http://localhost/api", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "interpret", input: inputExpr }),
-    });
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "interpret", input: inputExpr }),
+      }
+    );
 
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json).toEqual({
-      type: "success",
-      value: cachedOutputTerm,
+    expect(json).toEqual<InterpretationOutput>({
+      type: "evaluated",
+      cached: true,
+      value: cachedValue,
     });
   });
 
   test('POST "/api" interpret parse error', async () => {
-    const res = await app.request("http://localhost/api", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "interpret", input: "(x => x" }),
-    });
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "interpret", input: "(x => x" }),
+      }
+    );
 
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json).toEqual({
+    expect(json).toEqual<InterpretationOutput>({
       type: "parsing-error",
       error: {
         inputName: "input",
@@ -109,7 +126,9 @@ describe("server", () => {
   });
 
   test('GET "/api/unknown" returns 404', async () => {
-    const res = await app.request("http://localhost/api/unknown");
+    const res = await app.request(
+      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api/unknown`
+    );
     expect(res.status).toBe(404);
   });
 

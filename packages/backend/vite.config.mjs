@@ -12,8 +12,8 @@ export default defineConfig(({ mode }) => {
   return {
     cacheDir: path.resolve(import.meta.dirname, "node_modules", ".vite"),
     server: {
-      port: Number(process.env.PORT || 3000),
-      host: process.env.HOSTNAME || "localhost",
+      port: Number(process.env.PORT),
+      host: process.env.HOSTNAME,
     },
     plugins: [
       devServer({

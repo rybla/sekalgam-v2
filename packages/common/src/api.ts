@@ -5,7 +5,8 @@ import Type from "typebox";
 export type InterpretationOutput = Type.Static<typeof InterpretationOutput>;
 const InterpretationOutput = Type.Union([
   Type.Object({
-    type: Type.Literal("success"),
+    type: Type.Literal("evaluated"),
+    cached: Type.Boolean(),
     value: Term,
   }),
   Type.Object({

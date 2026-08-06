@@ -6,15 +6,31 @@ import type { Db } from "./common";
 /**
  * Gets the output for the given input term.
  * @param db The database connection.
- * @param input The input term.
+ * @param term The input term.
  * @returns The cached output term, or undefined if not found.
  */
-export function getOutput(db: Db, input: Term): Term | undefined {
+export function getValue(db: Db, term: Term): Term | undefined {
   const result = db
-    .select({ output: evaluationsTable.output })
+    .select({ value: evaluationsTable.value })
     .from(evaluationsTable)
-    .where(eq(evaluationsTable.input, input))
+    .where(eq(evaluationsTable.term, term))
     .get();
 
-  return result?.output;
+  return result?.value;
+}
+
+/**
+ * Gets the output for the given input term.
+ * @param db The database connection.
+ * @param term The input term.
+ * @param value The evaluated output term.
+ * @returns The number of changes incurred by this query.
+ */
+export function setEvaluation(db: Db, term: Term, value: Term) {
+  const result = db
+    .insert(evaluationsTable)
+    .values({ term, value })
+    .returning()
+    .run();
+  return result.changes;
 }

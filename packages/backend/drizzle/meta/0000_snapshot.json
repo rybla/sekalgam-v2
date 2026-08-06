@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "704db2bb-2570-40ad-ab67-4a46b9fe4503",
+  "id": "d8474f51-8089-406f-a594-2b7d51ff42cd",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "evaluations": {
@@ -14,15 +14,15 @@
           "notNull": true,
           "autoincrement": true
         },
-        "input": {
-          "name": "input",
+        "term": {
+          "name": "term",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "output": {
-          "name": "output",
+        "value": {
+          "name": "value",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

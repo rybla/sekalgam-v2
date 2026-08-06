@@ -1,5 +1,5 @@
 CREATE TABLE `evaluations` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`input` text NOT NULL,
-	`output` text NOT NULL
+	`term` text NOT NULL,
+	`value` text NOT NULL
 );

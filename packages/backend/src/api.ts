@@ -1,4 +1,4 @@
-import { getOutput, type Db } from "./db";
+import { getValue, setEvaluation, type Db } from "./db";
 import { tbValidator } from "@hono/typebox-validator";
 import {
   ParsingError,
@@ -48,35 +48,39 @@ class ApiManager {
   constructor(db: Db) {
     this.db = db;
     this.handlers = {
-      interpret: async (input) => {
+      interpret: async (inputString) => {
         try {
-          const term = parseTerm("input", input);
+          const input = parseTerm("input", inputString);
           try {
-            const cachedOutput = getOutput(this.db, term);
-            const value = cachedOutput ?? interpret([], term);
+            const cachedValue = getValue(this.db, input);
+            const value = cachedValue ?? interpret([], input);
+            if (!cachedValue) {
+              setEvaluation(this.db, input, value);
+            }
             return {
-              type: "success",
+              type: "evaluated",
+              cached: cachedValue !== undefined,
               value,
-            };
+            } as const;
           } catch (evalErr) {
             return {
               type: "evaluation-error",
               error:
                 evalErr instanceof Error ? evalErr.message : String(evalErr),
-            };
+            } as const;
           }
         } catch (parseErr) {
           if (parseErr instanceof ParsingError) {
             return {
               type: "parsing-error",
               error: parseErr.info,
-            };
+            } as const;
           }
           return {
             type: "evaluation-error",
             error:
               parseErr instanceof Error ? parseErr.message : String(parseErr),
-          };
+          } as const;
         }
       },
       test: async (input) => {
