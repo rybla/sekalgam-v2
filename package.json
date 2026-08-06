@@ -15,7 +15,8 @@
     "test": "pnpm --recursive test",
     "build": "pnpm --recursive build",
     "validate": "pnpm --recursive validate",
-    "dev": "pnpm --filter frontend dev"
+    "dev:static": "pnpm --filter frontend dev",
+    "dev:fullstack": "pnpm --filter backend build && pnpm --filter frontend dev"
   },
   "devEngines": {
     "packageManager": {
