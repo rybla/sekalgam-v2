@@ -15,6 +15,7 @@ const handlers: EndpointHandlers = {
     try {
       const term = parseTerm("input", input);
       try {
+        // [TODO]: instead of always using `interpret`, first check if this term has a cached output in the database.
         const value = interpret([], term);
         return {
           type: "success",
