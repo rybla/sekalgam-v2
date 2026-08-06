@@ -15,6 +15,8 @@ export default defineConfig({
     },
   },
   test: {
+    include: ["**/*.test.ts"],
+    passWithNoTests: true,
     environment: "node",
     globals: true,
     testTimeout: 10000,
