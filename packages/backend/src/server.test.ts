@@ -8,19 +8,20 @@ describe("server", () => {
   const db = connect(":memory:");
   migrate(db, env.MIGRATIONS_DIRPATH);
 
+  const protocol = "http";
+  const hostname = "localhost";
+  const port = 3000;
+
   const app = createServer(db);
 
   test('OPTIONS "/api" preflight', async () => {
-    const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
-      {
-        method: "OPTIONS",
-        headers: {
-          Origin: "http://localhost:5173",
-          "Access-Control-Request-Headers": "content-type",
-        },
-      }
-    );
+    const res = await app.request(`${protocol}://${hostname}:${port}/api`, {
+      method: "OPTIONS",
+      headers: {
+        Origin: `${protocol}://${hostname}:${port}`,
+        "Access-Control-Request-Headers": "content-type",
+      },
+    });
     expect(res.status).toBe(204);
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     expect(res.headers.get("access-control-allow-headers")).toBe(
@@ -29,14 +30,11 @@ describe("server", () => {
   });
 
   test('POST "/api" responds with JSON', async () => {
-    const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "test", input: "hello" }),
-      }
-    );
+    const res = await app.request(`${protocol}://${hostname}:${port}/api`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "test", input: "hello" }),
+    });
 
     expect(res.status).toBe(200);
     const json = await res.json();
@@ -44,14 +42,11 @@ describe("server", () => {
   });
 
   test('POST "/api" interpret success', async () => {
-    const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "interpret", input: "(x => x) (y => y)" }),
-      }
-    );
+    const res = await app.request(`${protocol}://${hostname}:${port}/api`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: "(x => x) (y => y)" }),
+    });
 
     expect(res.status).toBe(200);
     const json = await res.json();
@@ -78,14 +73,11 @@ describe("server", () => {
       })
       .run();
 
-    const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "interpret", input: inputExpr }),
-      }
-    );
+    const res = await app.request(`${protocol}://${hostname}:${port}/api`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: inputExpr }),
+    });
 
     expect(res.status).toBe(200);
     const json = await res.json();
@@ -97,14 +89,11 @@ describe("server", () => {
   });
 
   test('POST "/api" interpret parse error', async () => {
-    const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "interpret", input: "(x => x" }),
-      }
-    );
+    const res = await app.request(`${protocol}://${hostname}:${port}/api`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: "(x => x" }),
+    });
 
     expect(res.status).toBe(200);
     const json = await res.json();
@@ -127,7 +116,7 @@ describe("server", () => {
 
   test('GET "/api/unknown" returns 404', async () => {
     const res = await app.request(
-      `${env.PROTOCOL}://${env.HOSTNAME}:${env.PORT}/api/unknown`
+      `${protocol}://${hostname}:${port}/api/unknown`
     );
     expect(res.status).toBe(404);
   });
