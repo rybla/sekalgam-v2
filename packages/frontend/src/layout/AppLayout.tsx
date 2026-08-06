@@ -1,19 +1,27 @@
 import ThemeToggle from "@/component/ThemeToggle";
 import classes from "@/layout/AppLayout.module.css";
 import { pages } from "@/meta";
+import packageInfo from "@/packageInfo.json";
 import {
   Anchor,
   AppShell,
   Burger,
   Group,
   ScrollArea,
-  Stack,
   Text,
+  Tree,
+  useTree,
+  type RenderTreeNodePayload,
+  type TreeNodeData,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import {
+  FileTextIcon,
+  FolderOpenIcon,
+  FolderSimpleIcon,
+} from "@phosphor-icons/react";
 import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import packageInfo from "@/packageInfo.json";
 
 /**
  * An article layout component.
@@ -31,18 +39,56 @@ export default function ArticleLayout(props: {
   const [mobileOpened, { toggle: toggleMobile }] = useDisclosure();
   const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(false);
 
-  const location = useLocation();
-  const currentPath = location.pathname;
+  const siteTreeController = useTree();
 
-  // Filter top-level pages: pages that do not have "/" in their names
-  const topLevelPages = Object.values(pages)
-    .filter((page) => !page.name.includes("/"))
-    .sort((a, b) => {
-      // Keep Home first, then sort others alphabetically
-      if (a.name === "Home") return -1;
-      if (b.name === "Home") return 1;
-      return a.name.localeCompare(b.name);
-    });
+  const location = useLocation();
+  const currentRoute = location.pathname;
+
+  const siteTree = Object.values(pages).reduce<TreeNodeData>(
+    (root, page) => {
+      const parts = page.route.split("/").filter((part) => part !== "");
+
+      let node: TreeNodeData = root;
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i]!;
+        if (node.children === undefined) {
+          node.hasChildren = true;
+          node.children = [];
+        }
+
+        if (node.children.find((child) => child.value === part) === undefined) {
+          if (i === parts.length - 1) {
+            node.children.push({
+              label: (
+                <Anchor component={Link} to={page.route}>
+                  {part}
+                </Anchor>
+              ),
+              value: part,
+              nodeProps: {
+                route: page.route,
+                isActive: page.route === currentRoute,
+              },
+            });
+          } else {
+            node.children.push({
+              label: <Text>{part}</Text>,
+              value: part,
+            });
+          }
+          node = node.children.find((child) => child.value === part)!;
+        }
+      }
+
+      return root;
+    },
+    {
+      label: "root",
+      value: "root",
+    } satisfies TreeNodeData
+  );
+
+  console.log(siteTree);
 
   return (
     <AppShell
@@ -90,32 +136,57 @@ export default function ArticleLayout(props: {
       </AppShell.Footer>
       <AppShell.Navbar className={classes["navbar"]}>
         <AppShell.Section grow component={ScrollArea}>
-          <Stack gap="0">
-            {topLevelPages.map((page) => {
-              // Standardize comparisons since /Home is equivalent to / in some contexts
-              const isActive =
-                currentPath === page.route ||
-                (page.route === "/Home" && currentPath === "/");
-
-              return (
-                <Anchor
-                  key={page.name}
-                  component={Link}
-                  to={page.route}
-                  className={`${classes["nav-link"]} ${isActive ? classes["nav-link-active"] : ""}`}
-                  data-text={page.name}
-                  p="sm"
-                >
-                  <Text>{page.name}</Text>
-                </Anchor>
-              );
-            })}
-          </Stack>
+          <Tree
+            // tree={siteTreeController}
+            data={[siteTree]}
+            withLines
+            levelOffset="sm"
+            renderNode={(payload) => <SidebarTreeNode {...payload} />}
+          ></Tree>
         </AppShell.Section>
       </AppShell.Navbar>
       <AppShell.Main className={classes["main"]}>
         {props.children}
       </AppShell.Main>
     </AppShell>
+  );
+}
+
+/**
+ * TODO
+ * @param root0 TODO
+ * @param root0.node TODO
+ * @param root0.expanded TODO
+ * @param root0.hasChildren TODO
+ * @param root0.elementProps TODO
+ * @returns TODO
+ */
+function SidebarTreeNode({
+  node,
+  expanded,
+  hasChildren,
+  elementProps,
+}: RenderTreeNodePayload) {
+  return (
+    <Group gap={6} {...elementProps}>
+      {hasChildren ? (
+        expanded ? (
+          <FolderOpenIcon size={14} />
+        ) : (
+          <FolderSimpleIcon size={14} />
+        )
+      ) : (
+        <FileTextIcon size={14} />
+      )}
+      <span
+        className={
+          node.nodeProps?.["isActive"] === true
+            ? classes["nav-link-active"]
+            : ""
+        }
+      >
+        {node.label}
+      </span>
+    </Group>
   );
 }
