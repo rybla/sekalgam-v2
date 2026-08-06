@@ -9,9 +9,6 @@
     },
     "./db": {
       "types": "./src/db/index.ts"
-    },
-    "./constants": {
-      "default": "./src/constants.ts"
     }
   },
   "scripts": {
