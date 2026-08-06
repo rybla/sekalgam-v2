@@ -3,7 +3,7 @@ import fs from "fs";
 import { Hono } from "hono";
 import { createApi } from "@/api";
 
-declare const FRONTEND_DIST_PATH: string;
+// declare const FRONTEND_DIST_PATH: string;
 
 /**
  * Create server instance.

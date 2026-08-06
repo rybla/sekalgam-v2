@@ -1,3 +1,4 @@
+import { handlers } from "@/api";
 import AppLayout from "@/layout/AppLayout";
 import {
   Alert,
@@ -20,8 +21,8 @@ import {
   SparkleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
-import { interpret, parseTerm, printTerm } from "common";
-import { useMemo, useState } from "react";
+import { printTerm, switchDiscriminatedUnion, Term } from "common";
+import { useEffect, useState } from "react";
 import classes from "./SimpleInterpreter.module.css";
 
 type ParseErrorInfo = {
@@ -30,34 +31,34 @@ type ParseErrorInfo = {
   message: string;
 };
 
-/**
- * Extracts line, column, and error message from a ParsingError or general Error.
- * @param error The thrown error object or value.
- * @returns Structured parse error information.
- */
-function extractParseError(error: unknown): ParseErrorInfo {
-  const messageStr = error instanceof Error ? error.message : String(error);
-  const match = messageStr.match(
-    /^(?:.*?:)?(\d+):(\d+)\s+Parsing error:\r?\n?([\s\S]*)$/
-  );
-  if (
-    match &&
-    match[1] !== undefined &&
-    match[2] !== undefined &&
-    match[3] !== undefined
-  ) {
-    return {
-      line: parseInt(match[1], 10),
-      column: parseInt(match[2], 10),
-      message: match[3].trim(),
-    };
-  }
-  return {
-    line: 0,
-    column: 0,
-    message: messageStr,
-  };
-}
+// /**
+//  * Extracts line, column, and error message from a ParsingError or general Error.
+//  * @param error The thrown error object or value.
+//  * @returns Structured parse error information.
+//  */
+// function extractParseError(error: unknown): ParseErrorInfo {
+//   const messageStr = error instanceof Error ? error.message : String(error);
+//   const match = messageStr.match(
+//     /^(?:.*?:)?(\d+):(\d+)\s+Parsing error:\r?\n?([\s\S]*)$/
+//   );
+//   if (
+//     match &&
+//     match[1] !== undefined &&
+//     match[2] !== undefined &&
+//     match[3] !== undefined
+//   ) {
+//     return {
+//       line: parseInt(match[1], 10),
+//       column: parseInt(match[2], 10),
+//       message: match[3].trim(),
+//     };
+//   }
+//   return {
+//     line: 0,
+//     column: 0,
+//     message: messageStr,
+//   };
+// }
 
 const PRESETS = [
   { label: "Identity", code: "x => x" },
@@ -77,45 +78,96 @@ export default function SimpleInterpreter() {
 
   const isDebouncing = inputText !== debouncedInput;
 
-  const result = useMemo(() => {
-    const trimmed = debouncedInput.trim();
-    if (!trimmed) {
-      return {
-        parseError: null,
-        evalError: null,
-        evaluatedTerm: null,
-        printedValue: null,
-      };
-    }
+  // const result = useMemo(() => {
+  //   const trimmed = debouncedInput.trim();
+  //   if (!trimmed) {
+  //     return {
+  //       parseError: null,
+  //       evalError: null,
+  //       evaluatedTerm: null,
+  //       printedValue: null,
+  //     };
+  //   }
 
-    try {
-      const term = parseTerm("input", debouncedInput);
-      try {
-        const evaluated = interpret([], term, "eval");
-        return {
-          parseError: null,
-          evalError: null,
-          evaluatedTerm: evaluated,
-          printedValue: printTerm(evaluated),
-        };
-      } catch (evalErr) {
-        return {
-          parseError: null,
-          evalError:
-            evalErr instanceof Error ? evalErr.message : String(evalErr),
-          evaluatedTerm: null,
-          printedValue: null,
-        };
-      }
-    } catch (parseErr) {
-      return {
-        parseError: extractParseError(parseErr),
-        evalError: null,
-        evaluatedTerm: null,
-        printedValue: null,
-      };
-    }
-  }, [debouncedInput]);
+  //   try {
+  //     const term = parseTerm("input", debouncedInput);
+  //     try {
+  //       const evaluated = interpret([], term, "eval");
+  //       return {
+  //         parseError: null,
+  //         evalError: null,
+  //         evaluatedTerm: evaluated,
+  //         printedValue: printTerm(evaluated),
+  //       };
+  //     } catch (evalErr) {
+  //       return {
+  //         parseError: null,
+  //         evalError:
+  //           evalErr instanceof Error ? evalErr.message : String(evalErr),
+  //         evaluatedTerm: null,
+  //         printedValue: null,
+  //       };
+  //     }
+  //   } catch (parseErr) {
+  //     return {
+  //       parseError: extractParseError(parseErr),
+  //       evalError: null,
+  //       evaluatedTerm: null,
+  //       printedValue: null,
+  //     };
+  //   }
+  // }, [debouncedInput]);
+
+  const [result, setResult] = useState({
+    parseError: null as null | ParseErrorInfo,
+    evalError: null as null | string,
+    evaluatedTerm: null as null | Term,
+    printedValue: null as null | string,
+  });
+
+  useEffect(
+    () =>
+      void (async () => {
+        try {
+          const result = await handlers["interpret"](debouncedInput);
+          switchDiscriminatedUnion(result, "type", {
+            "parsing-error": (result) => {
+              setResult({
+                parseError: result.error,
+                evalError: null,
+                evaluatedTerm: null,
+                printedValue: null,
+              });
+            },
+            "evaluation-error": (result) => {
+              setResult({
+                parseError: null,
+                evalError: result.error,
+                evaluatedTerm: null,
+                printedValue: null,
+              });
+            },
+            success: (result) => {
+              setResult({
+                parseError: null,
+                evalError: null,
+                evaluatedTerm: null,
+                printedValue: printTerm(result.value),
+              });
+            },
+          });
+        } catch (err) {
+          console.error(err);
+          setResult({
+            parseError: null,
+            evalError: null,
+            evaluatedTerm: null,
+            printedValue: null,
+          });
+        }
+      })(),
+    [debouncedInput]
+  );
 
   const inputLines = inputText.split("\n");
 

@@ -1,7 +1,24 @@
 import { tbValidator } from "@hono/typebox-validator";
-import type { EndpointName, Endpoints, Output } from "common";
+import {
+  mk,
+  type EndpointHandlers,
+  type EndpointName,
+  type Output,
+} from "common";
 import { Hono } from "hono";
 import Type from "typebox";
+
+const handlers: EndpointHandlers = {
+  interpret: async (input) => {
+    return {
+      type: "success",
+      value: mk.var(input),
+    } as const;
+  },
+  test: async (input) => {
+    return `Input: ${input}`;
+  },
+};
 
 export type ApiType = Output<typeof createApi>;
 
@@ -21,25 +38,11 @@ export const createApi = () => {
     ),
     async (c) => {
       const { name, input } = c.req.valid("json");
-      // @ts-expect-error -- The contract expected of handleEndpoint is guaranteed by the client's interface to the API
-      const output = await handleEndpoint(name, input);
+      const handler = handlers[name as EndpointName] as (
+        input: unknown
+      ) => unknown;
+      const output = await handler(input);
       return c.json(output);
     }
   );
-};
-
-/**
- * Handle API endpoint.
- * @param name Endpoint name.
- * @param input Endpoint input.
- * @returns Endpoint output.
- */
-export const handleEndpoint = async <Name extends EndpointName>(
-  name: Name,
-  input: Endpoints[Name]["input"]
-): Promise<Endpoints[Name]["output"]> => {
-  if (name === "test") {
-    return input;
-  }
-  throw new Error("TODO");
 };

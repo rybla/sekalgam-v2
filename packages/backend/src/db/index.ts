@@ -1,4 +1,4 @@
-import { migrationsFolder } from "@/constants";
+import { migrationDirpath } from "@/constants";
 import * as schema from "@/db/schema";
 import { env } from "@/env";
 import Database from "better-sqlite3";
@@ -14,7 +14,7 @@ export default db;
 export function migrate() {
   console.log("Running migrations...");
 
-  migrator.migrate(db, { migrationsFolder });
+  migrator.migrate(db, { migrationsFolder: migrationDirpath });
 
   console.log("Migrations applied successfully!");
 }
