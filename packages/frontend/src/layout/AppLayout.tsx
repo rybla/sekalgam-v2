@@ -109,7 +109,7 @@ export default function AppLayout(props: {
         collapsed: { mobile: !mobileOpened, desktop: !desktopOpened },
       }}
     >
-      <AppShell.Header  className={classes["header"]}>
+      <AppShell.Header className={classes["header"]}>
         <Group h="100%" px="sm" align="center" justify="space-between">
           <Group align="center">
             <Burger
