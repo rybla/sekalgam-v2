@@ -2,6 +2,7 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import fs from "fs";
 import { Hono } from "hono";
 import { createApi } from "@/api";
+import { cors } from "hono/cors";
 
 // declare const FRONTEND_DIST_PATH: string;
 
@@ -11,6 +12,8 @@ import { createApi } from "@/api";
  */
 export function createServer() {
   const app = new Hono();
+
+  app.use(cors());
 
   app.route("/api", createApi());
 
