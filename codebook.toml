@@ -1,0 +1,5 @@
+words = [
+    "EOF",
+    "LPAREN",
+    "RPAREN",
+]
