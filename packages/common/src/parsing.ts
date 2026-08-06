@@ -1,9 +1,11 @@
 import { mk, type Term } from "@/ontology";
+import Type from "typebox";
 
-type Position = {
-  line: number;
-  column: number;
-};
+export type Position = Type.Static<typeof Position>;
+export const Position = Type.Object({
+  line: Type.Number(),
+  column: Type.Number(),
+});
 
 type Token = {
   type: "LPAREN" | "RPAREN" | "ARROW" | "IDENT" | "EOF";
@@ -238,11 +240,21 @@ export class Parser {
   }
 }
 
+export type ParsingErrorInfo = Type.Static<typeof ParsingErrorInfo>;
+export const ParsingErrorInfo = Type.Object({
+  inputName: Type.String(),
+  position: Position,
+  message: Type.String(),
+});
+
 export class ParsingError extends Error {
+  info: ParsingErrorInfo;
+
   constructor(inputName: string, position: Position, message: string) {
     super(
       `${inputName}:${position.line}:${position.column} Parsing error:\n${message}`
     );
+    this.info = { inputName, position, message };
   }
 }
 

@@ -1,4 +1,5 @@
 import { Term } from "@/ontology";
+import { ParsingErrorInfo } from "@/parsing";
 import Type from "typebox";
 
 export type EndpointSchemas = typeof EndpointSchemas;
@@ -12,11 +13,7 @@ export const EndpointSchemas = {
       }),
       Type.Object({
         type: Type.Literal("parsing-error"),
-        error: Type.Object({
-          line: Type.Number(),
-          column: Type.Number(),
-          message: Type.String(),
-        }),
+        error: ParsingErrorInfo,
       }),
       Type.Object({
         type: Type.Literal("evaluation-error"),
