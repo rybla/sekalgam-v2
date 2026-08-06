@@ -72,7 +72,7 @@ export default function SimpleInterpreter() {
 
   return (
     <AppLayout title={"SimpleInterpreter"}>
-      <Container size="md" py="lg">
+      <Container size="lg" py="lg">
         <Stack gap="lg">
           <div>
             <Title order={2}>{"Lambda Calculus Interpreter"}</Title>

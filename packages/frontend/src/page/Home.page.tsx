@@ -9,10 +9,10 @@ import AppLayout from "../layout/AppLayout";
 export default function Home() {
   return (
     <AppLayout title={"Home"}>
-      <Container size="lg" py="xl">
+      <Container size="lg" py="lg">
         <Stack gap="0">
           <Anchor p="sm" component={Link} to={"/tool/SimpleInterpreter"}>
-            {"tool/Interpreter"}
+            {"tool/SimpleInterpreter"}
           </Anchor>
         </Stack>
       </Container>

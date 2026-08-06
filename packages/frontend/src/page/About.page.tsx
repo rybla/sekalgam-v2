@@ -37,7 +37,7 @@ import {
 export default function About() {
   return (
     <AppLayout title={"About"}>
-      <Container size="lg" py="xl">
+      <Container size="lg" py="lg">
         <Stack gap="xl">
           {/* Header Section */}
           <div>

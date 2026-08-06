@@ -6,6 +6,7 @@ import {
   Anchor,
   AppShell,
   Burger,
+  getTreeExpandedState,
   Group,
   ScrollArea,
   Text,
@@ -37,9 +38,7 @@ export default function AppLayout(props: {
   const [currentYear] = useState(() => new Date().getFullYear());
 
   const [mobileOpened, { toggle: toggleMobile }] = useDisclosure();
-  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(false);
-
-  const siteTreeController = useTree();
+  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(true);
 
   const location = useLocation();
   const currentRoute = location.pathname;
@@ -57,49 +56,53 @@ export default function AppLayout(props: {
             node.children = [];
           }
 
-          if (
-            node.children.find((child) => child.value === part) === undefined
-          ) {
-            if (i === parts.length - 1) {
-              node.children.push({
-                label: (
-                  <Anchor component={Link} to={page.route}>
-                    {part}
-                  </Anchor>
-                ),
-                value: part,
-                nodeProps: {
-                  route: page.route,
-                },
-              });
-            } else {
+          if (i === parts.length - 1) {
+            node.children.push({
+              label: (
+                <Anchor component={Link} to={page.route}>
+                  {part}
+                </Anchor>
+              ),
+              value: part,
+              nodeProps: {
+                route: page.route,
+              },
+            });
+          } else {
+            if (
+              node.children.find((child) => child.value === part) === undefined
+            ) {
               node.children.push({
                 label: <Text>{part}</Text>,
                 value: part,
               });
             }
-            node = node.children.find((child) => child.value === part)!;
           }
+
+          node = node.children.find((child) => child.value === part)!;
         }
 
         return rootNode;
       },
       {
-        label: "root",
-        value: "root",
+        label: <Text>{packageInfo.name}</Text>,
+        value: packageInfo.name,
       } satisfies TreeNodeData
     );
 
     return [root];
   }, []);
 
-  // console.log(siteTreeData);
+  const siteTreeController = useTree({
+    initialExpandedState: getTreeExpandedState(siteTreeData, "*"),
+  });
+
+  console.log(siteTreeData);
 
   return (
     <AppShell
       className={classes["layout"]}
       header={{ height: "60" }}
-      footer={{ height: "60" }}
       navbar={{
         width: 300,
         breakpoint: "sm",
@@ -123,24 +126,25 @@ export default function AppLayout(props: {
               size="sm"
               aria-label="Toggle navigation"
             />
-            <Group grow>
+            {/*<Group>
               <Text>{props.title}</Text>
-            </Group>
+            </Group>*/}
+            <Text>{props.title}</Text>
           </Group>
           <Group align="center">
             <ThemeToggle />
           </Group>
         </Group>
       </AppShell.Header>
-      <AppShell.Footer>
+      {/*<AppShell.Footer>
         <Group h="100%" p="sm">
           <Text>
             {`${packageInfo.name} – ${packageInfo.author} ${currentYear}`}
           </Text>
         </Group>
-      </AppShell.Footer>
+      </AppShell.Footer>*/}
       <AppShell.Navbar className={classes["navbar"]}>
-        <AppShell.Section grow component={ScrollArea}>
+        <AppShell.Section p="sm" grow component={ScrollArea}>
           <Tree
             tree={siteTreeController}
             data={siteTreeData}
@@ -150,6 +154,13 @@ export default function AppLayout(props: {
               <SidebarTreeNode {...payload} currentRoute={currentRoute} />
             )}
           ></Tree>
+        </AppShell.Section>
+        <AppShell.Section>
+          <Group p="sm">
+            <Text>
+              {`${packageInfo.name} – ${packageInfo.author} ${currentYear}`}
+            </Text>
+          </Group>
         </AppShell.Section>
       </AppShell.Navbar>
       <AppShell.Main className={classes["main"]}>
