@@ -1,4 +1,5 @@
 import AppLayout from "../layout/AppLayout";
+import { Text } from "@mantine/core";
 
 /**
  * The "About" page.
@@ -7,7 +8,7 @@ import AppLayout from "../layout/AppLayout";
 export default function About() {
   return (
     <AppLayout title={"About"}>
-      <div>About page content</div>
+      <Text>About page content</Text>
     </AppLayout>
   );
 }

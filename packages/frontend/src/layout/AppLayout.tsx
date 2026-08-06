@@ -104,6 +104,7 @@ export default function ArticleLayout(props: {
                   to={page.route}
                   className={`${classes["nav-link"]} ${isActive ? classes["nav-link-active"] : ""}`}
                   data-text={page.name}
+                  p="sm"
                 >
                   <Text>{page.name}</Text>
                 </Anchor>
