@@ -2,24 +2,27 @@ import { Term } from "@/ontology";
 import { ParsingErrorInfo } from "@/parsing";
 import Type from "typebox";
 
+export type InterpretationOutput = Type.Static<typeof InterpretationOutput>;
+const InterpretationOutput = Type.Union([
+  Type.Object({
+    type: Type.Literal("success"),
+    value: Term,
+  }),
+  Type.Object({
+    type: Type.Literal("parsing-error"),
+    error: ParsingErrorInfo,
+  }),
+  Type.Object({
+    type: Type.Literal("evaluation-error"),
+    error: Type.String(),
+  }),
+]);
+
 export type EndpointSchemas = typeof EndpointSchemas;
 export const EndpointSchemas = {
   interpret: {
     input: Type.String(),
-    output: Type.Union([
-      Type.Object({
-        type: Type.Literal("success"),
-        value: Term,
-      }),
-      Type.Object({
-        type: Type.Literal("parsing-error"),
-        error: ParsingErrorInfo,
-      }),
-      Type.Object({
-        type: Type.Literal("evaluation-error"),
-        error: Type.String(),
-      }),
-    ]),
+    output: InterpretationOutput,
   },
   test: {
     input: Type.String(),
