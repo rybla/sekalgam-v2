@@ -1,19 +1,3 @@
-import * as schema from "@/db/schema";
-import { env } from "@/env";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
-import * as migrator from "drizzle-orm/better-sqlite3/migrator";
-
-const db = drizzle({ client: new Database(env.DATABASE_URL), schema });
-export default db;
-
-/**
- * Run database migrations.
- */
-export function migrate() {
-  console.log("Running migrations...");
-
-  migrator.migrate(db, { migrationsFolder: env.MIGRATION_DIRPATH });
-
-  console.log("Migrations applied successfully!");
-}
+export * from "@/db/common";
+export * from "@/db/queries";
+export * from "@/db/schema";

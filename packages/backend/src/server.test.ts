@@ -1,7 +1,14 @@
+import { connect, migrate } from "@/db/common";
+import { evaluationsTable } from "@/db/schema";
+import env from "@/env";
 import { createServer } from "@/server";
+import { parseTerm } from "common";
 
 describe("server", () => {
-  const app = createServer();
+  const db = connect(":memory:");
+  migrate(db, env.MIGRATIONS_DIRPATH);
+
+  const app = createServer(db);
 
   test('OPTIONS "/api" preflight', async () => {
     const res = await app.request("http://localhost/api", {
@@ -46,6 +53,32 @@ describe("server", () => {
         param: "y",
         body: { type: "Var", ref: "y" },
       },
+    });
+  });
+
+  test('POST "/api" interpret uses cached output from database', async () => {
+    const inputExpr = "z";
+    const inputTerm = parseTerm("input", inputExpr);
+    const cachedOutputTerm = { type: "Var", ref: "cached_z" } as const;
+
+    db.insert(evaluationsTable)
+      .values({
+        input: inputTerm,
+        output: cachedOutputTerm,
+      })
+      .run();
+
+    const res = await app.request("http://localhost/api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "interpret", input: inputExpr }),
+    });
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json).toEqual({
+      type: "success",
+      value: cachedOutputTerm,
     });
   });
 

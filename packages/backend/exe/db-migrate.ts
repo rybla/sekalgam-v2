@@ -1,4 +1,5 @@
-import { env } from "@/env";
+import { migrate } from "@/db/common";
+import env from "@/env";
 import fs from "fs";
 import path from "path";
 
@@ -14,8 +15,14 @@ try {
     fs.copyFileSync(env.DATABASE_URL, backupFilepath);
   }
 
-  const { migrate } = await import("@/db");
-  migrate();
+  console.log("Connecting to database...");
+  const { connect } = await import("@/db");
+  const db = connect(env.DATABASE_URL);
+  console.log("Successfully connected to database!");
+
+  console.log("Running migrations...");
+  migrate(db, env.MIGRATIONS_DIRPATH);
+  console.log("Successfully ran migrations!");
 
   process.exit(0);
 } catch (err) {

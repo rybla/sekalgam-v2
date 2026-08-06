@@ -1,8 +1,8 @@
-import { env } from "@/env";
+import env from "@/env";
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({
-  out: env.MIGRATION_DIRPATH,
+  out: env.MIGRATIONS_DIRPATH,
   schema: "./src/db/schema.ts",
   dialect: "sqlite",
   dbCredentials: {
