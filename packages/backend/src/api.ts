@@ -1,4 +1,4 @@
-import { getValue, setEvaluation, type Db } from "./db";
+import { getValue, setEvaluation, type Db } from "@/db";
 import { tbValidator } from "@hono/typebox-validator";
 import {
   ParsingError,
@@ -41,6 +41,9 @@ export const createApi = (db: Db) => {
   );
 };
 
+/**
+ * An `ApiManager` instance is a helpful instance that maintains a database connection and API endpoint handlers. The API endpoint handlers are all implemented here.
+ */
 class ApiManager {
   db: Db;
   handlers: EndpointHandlers;

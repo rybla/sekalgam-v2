@@ -2,26 +2,13 @@
   "name": "backend",
   "private": true,
   "type": "module",
-  "types": "./server.ts",
-  "exports": {
-    "./api": {
-      "types": "./api.ts",
-      "import": "./empty.js",
-      "default": "./empty.js"
-    },
-    "./db": {
-      "types": "./db.ts",
-      "import": "./empty.js",
-      "default": "./empty.js"
-    }
-  },
   "scripts": {
     "format": "prettier --log-level error --write .",
     "lint": "eslint --fix .",
     "typecheck": "tsc",
     "test": "vitest run",
     "build": "tsc -b && vite build",
-    "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "validate": "pnpm install && pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
     "db:generate": "drizzle-kit --config drizzle.config.ts generate",
     "db:migrate": "tsx --env-file=.env exe/db-migrate.ts",
     "env:initialize": "tsx exe/env-initialize.ts",

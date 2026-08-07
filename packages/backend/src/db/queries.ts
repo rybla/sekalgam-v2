@@ -1,7 +1,7 @@
-import { evaluationsTable } from "./schema";
+import { evaluationsTable } from "@/db/schema";
 import type { Term } from "common";
 import { eq } from "drizzle-orm";
-import type { Db } from "./common";
+import type { Db } from "@/db/common";
 
 /**
  * Gets the output for the given input term.

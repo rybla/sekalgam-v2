@@ -10,7 +10,7 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "build": "tsc --project tsconfig.build.json && tsc-alias -p tsconfig.build.json",
-    "validate": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
+    "validate": "pnpm install && pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.7.2",

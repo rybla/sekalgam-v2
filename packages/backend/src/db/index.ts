@@ -1,3 +1,3 @@
-export * from "./common";
-export * from "./queries";
-export * from "./schema";
+export * from "@/db/common";
+export * from "@/db/queries";
+export * from "@/db/schema";

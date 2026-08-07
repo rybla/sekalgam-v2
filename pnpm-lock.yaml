@@ -498,9 +498,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^4.1.10
         version: 4.1.10(@vitest/browser@4.1.10)(vitest@4.1.10)
-      backend:
-        specifier: workspace:*
-        version: link:../backend
       eslint:
         specifier: ^10.8.0
         version: 10.8.0(supports-color@10.2.2)
